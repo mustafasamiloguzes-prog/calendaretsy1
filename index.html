@@ -15,7 +15,6 @@
     <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
     <link id="appleTouchIcon152" rel="apple-touch-icon" sizes="152x152" href="">
     <link id="appleTouchIcon167" rel="apple-touch-icon" sizes="167x167" href="">
-    <link id="appleStartupImage" rel="apple-touch-startup-image" href="">
     <link id="appFavicon" rel="icon" type="image/png" href="">
     <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Calendar%22%2C%22short_name%22%3A%22Calendar%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F5EBE0%22%2C%22theme_color%22%3A%22%23F5EBE0%22%7D">
     <title>Calendar</title>
@@ -64,14 +63,12 @@
             padding-left: env(safe-area-inset-left);
             padding-right: env(safe-area-inset-right);
         }
-        /* iOS Safari'de tüm buton ve etkileşimli alanların tek dokunuşta anında tepki vermesini sağla */
         button, [role="button"], a, label {
             cursor: pointer !important;
             touch-action: manipulation !important;
             -webkit-user-select: none;
             user-select: none;
         }
-        /* Metin giriş alanlarında iOS yakınlaştırmasını önle (en az 16px) ve seçime izin ver */
         input, textarea {
             user-select: text !important;
             -webkit-user-select: text !important;
@@ -83,7 +80,6 @@
                 font-size: 14px !important;
             }
         }
-        /* Kaydırma çubuklarını sadeleştirme */
         ::-webkit-scrollbar {
             width: 5px;
             height: 5px;
@@ -98,15 +94,12 @@
         .dark ::-webkit-scrollbar-thumb {
             background: #583E2E;
         }
-        /* Yumuşak genişleme geçişleri */
         .panel-transition {
             transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
         }
-        /* Dokunmatik cihazlarda seçim vurgusunu temizleme */
         * {
             -webkit-tap-highlight-color: transparent;
         }
-        /* Görünüm (Ay <-> 1 Yıl) yakınlaştırma / uzaklaştırma animasyonu */
         @keyframes zoomInView {
             from {
                 opacity: 0;
@@ -175,21 +168,13 @@
             </button>
 
             <div class="flex items-center bg-skin-50 dark:bg-[#28211D] rounded-xl border border-skin-300 dark:border-skin-800 p-0.5 shadow-sm">
-                <button id="prevPeriodBtn" aria-label="Önceki" class="p-2 rounded-lg text-skin-800 dark:text-skin-200 hover:bg-skin-200 dark:hover:bg-skin-800 transition">
+                <button id="prevPeriodBtn" type="button" aria-label="Önceki" class="p-2 rounded-lg text-skin-800 dark:text-skin-200 hover:bg-skin-200 dark:hover:bg-skin-800 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <button id="nextPeriodBtn" aria-label="Sonraki" class="p-2 rounded-lg text-skin-800 dark:text-skin-200 hover:bg-skin-200 dark:hover:bg-skin-800 transition">
+                <button id="nextPeriodBtn" type="button" aria-label="Sonraki" class="p-2 rounded-lg text-skin-800 dark:text-skin-200 hover:bg-skin-200 dark:hover:bg-skin-800 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </button>
             </div>
-
-            <!-- Doğrudan PWA Kurulum Butonu (Her Cihazda Görünür "İndir" Butonu) -->
-            <button id="directInstallAppBtn" type="button" class="flex px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-skin-500 text-white hover:bg-skin-600 transition shadow-sm items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                </svg>
-                <span id="installAppBtnText">İndir</span>
-            </button>
 
             <!-- Apple, Android & Windows Kurulum Kılavuzu PDF Oluşturucu -->
             <button id="downloadGuidePdfBtn" type="button" title="Apple, Android & Windows Kurulum PDF" class="px-2.5 py-2 rounded-xl bg-skin-50 dark:bg-[#28211D] text-skin-800 dark:text-skin-200 border border-skin-300 dark:border-skin-800 hover:bg-skin-200 dark:hover:bg-skin-800 transition shadow-sm flex items-center gap-1.5 text-xs font-bold">
@@ -197,11 +182,11 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-6 4h4"/>
                 </svg>
-                <span id="pdfGuideBtnText">PDF</span>
+                <span id="pdfGuideBtnText">Kurulum PDF</span>
             </button>
 
             <!-- Aydınlık / Karanlık Mod -->
-            <button id="themeToggleBtn" aria-label="Tema Değiştir" class="p-2.5 rounded-xl bg-skin-50 dark:bg-[#28211D] text-skin-700 dark:text-skin-200 border border-skin-300 dark:border-skin-800 hover:bg-skin-200 dark:hover:bg-skin-800 transition shadow-sm">
+            <button id="themeToggleBtn" type="button" aria-label="Tema Değiştir" class="p-2.5 rounded-xl bg-skin-50 dark:bg-[#28211D] text-skin-700 dark:text-skin-200 border border-skin-300 dark:border-skin-800 hover:bg-skin-200 dark:hover:bg-skin-800 transition shadow-sm">
                 <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
                 <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
             </button>
@@ -214,24 +199,10 @@
         <!-- 1. AYLIK TAKVİM GÖRÜNÜMÜ -->
         <div id="monthViewContainer" class="bg-skin-50 dark:bg-[#241E1A] rounded-3xl border border-skin-300/80 dark:border-skin-800/80 shadow-sm p-4 sm:p-6 flex-1 flex flex-col">
             <!-- Haftanın Günleri -->
-            <div id="weekdayHeaderRow" class="grid grid-cols-7 gap-1.5 sm:gap-2.5 mb-2 text-center">
-                <!-- JS ile aktif dile göre doldurulur -->
-            </div>
+            <div id="weekdayHeaderRow" class="grid grid-cols-7 gap-1.5 sm:gap-2.5 mb-2 text-center"></div>
 
             <!-- Gün Hücreleri Izgarası -->
-            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5 flex-1 auto-rows-fr">
-                <!-- JS ile doldurulur -->
-            </div>
-
-            <!-- Alt Bilgi Göstergesi -->
-            <div class="mt-4 pt-3 border-t border-skin-200 dark:border-skin-800/60 flex flex-wrap items-center justify-between gap-2 text-xs text-skin-700 dark:text-skin-400">
-                <div class="flex items-center gap-4">
-                    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-skin-500"></span> <span id="legendSchedule">Saatlik Plan</span></span>
-                    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-600"></span> <span id="legendNote">Not</span></span>
-                    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> <span id="legendHabit">Günlük Hedef</span></span>
-                </div>
-                <span id="legendStorageNote">Veriler cihazınızda güvenle saklanır</span>
-            </div>
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5 flex-1 auto-rows-fr"></div>
         </div>
 
         <!-- 2. 1 YILLIK GENEL BAKIŞ (12 AYLIK GRID + GEÇMİŞ & GELECEK YILLAR) -->
@@ -262,9 +233,7 @@
                 <button id="yearStripPrevBtn" type="button" aria-label="Önceki Yıl" class="p-2 rounded-xl bg-skin-100 dark:bg-[#2C241F] border border-skin-300/80 dark:border-skin-800 text-skin-800 dark:text-skin-200 hover:bg-skin-200 dark:hover:bg-skin-800 transition shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <div id="yearSelectorStrip" class="flex-1 flex items-center gap-1.5 overflow-x-auto py-1 px-1 scroll-smooth">
-                    <!-- JS ile geçmiş ve gelecek yıllar doldurulur -->
-                </div>
+                <div id="yearSelectorStrip" class="flex-1 flex items-center gap-1.5 overflow-x-auto py-1 px-1 scroll-smooth"></div>
                 <button id="yearStripNextBtn" type="button" aria-label="Sonraki Yıl" class="p-2 rounded-xl bg-skin-100 dark:bg-[#2C241F] border border-skin-300/80 dark:border-skin-800 text-skin-800 dark:text-skin-200 hover:bg-skin-200 dark:hover:bg-skin-800 transition shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </button>
@@ -279,15 +248,11 @@
                     <span id="decadePickerTitle" class="text-xs font-bold text-skin-800 dark:text-skin-200">Yıl Seçin (2000 – 2050)</span>
                     <button id="closeDecadeGridBtn" type="button" class="text-xs font-semibold text-skin-600 dark:text-skin-400 hover:underline">Kapat</button>
                 </div>
-                <div id="decadeYearsGrid" class="grid grid-cols-5 sm:grid-cols-9 md:grid-cols-11 gap-1.5 max-h-44 overflow-y-auto pr-1">
-                    <!-- JS ile 2000-2050 yılları doldurulur -->
-                </div>
+                <div id="decadeYearsGrid" class="grid grid-cols-5 sm:grid-cols-9 md:grid-cols-11 gap-1.5 max-h-44 overflow-y-auto pr-1"></div>
             </div>
 
             <!-- 12 Ay Mini Kartları -->
-            <div id="yearMonthsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 flex-1">
-                <!-- JS ile 12 ay doldurulur -->
-            </div>
+            <div id="yearMonthsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 flex-1"></div>
         </div>
 
     </main>
@@ -299,14 +264,14 @@
             <!-- Modal Üst Bar -->
             <div class="px-4 sm:px-6 py-3.5 bg-skin-100/80 dark:bg-[#2A221D] border-b border-skin-300/80 dark:border-skin-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <button id="prevDayModalBtn" class="p-2 rounded-xl bg-skin-50 dark:bg-[#221C18] border border-skin-300 dark:border-skin-700 text-skin-800 dark:text-skin-200 hover:bg-skin-200 transition">
+                    <button id="prevDayModalBtn" type="button" class="p-2 rounded-xl bg-skin-50 dark:bg-[#221C18] border border-skin-300 dark:border-skin-700 text-skin-800 dark:text-skin-200 hover:bg-skin-200 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     </button>
                     <div>
                         <h2 id="modalDateTitle" class="text-sm sm:text-xl font-bold text-skin-900 dark:text-skin-50">3 Aralık 2026, Perşembe</h2>
                         <p id="modalDaySubtitle" class="text-[11px] sm:text-xs text-skin-700 dark:text-skin-300">Günlük program, notlar ve rutin takibi</p>
                     </div>
-                    <button id="nextDayModalBtn" class="p-2 rounded-xl bg-skin-50 dark:bg-[#221C18] border border-skin-300 dark:border-skin-700 text-skin-800 dark:text-skin-200 hover:bg-skin-200 transition">
+                    <button id="nextDayModalBtn" type="button" class="p-2 rounded-xl bg-skin-50 dark:bg-[#221C18] border border-skin-300 dark:border-skin-700 text-skin-800 dark:text-skin-200 hover:bg-skin-200 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
                 </div>
@@ -322,11 +287,11 @@
 
                 <div class="flex items-center gap-2">
                     <!-- Not Büyümüşse Küçültme Butonu -->
-                    <button id="collapseNoteHeaderBtn" class="hidden px-3 py-2 rounded-xl bg-skin-500 text-white text-xs font-semibold items-center gap-1.5 shadow-sm hover:bg-skin-600 transition">
+                    <button id="collapseNoteHeaderBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-skin-500 text-white text-xs font-semibold items-center gap-1.5 shadow-sm hover:bg-skin-600 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9L4 4m0 0v4m0-4h4m7 5l5-5m0 0v4m0-4h-4M9 15l-5 5m0 0v-4m0 4h4m7-5l5 5m0 0v-4m0 4h-4"/></svg>
                         <span id="normalViewBtnText">Normal Görünüm</span>
                     </button>
-                    <button id="closeModalBtn" class="p-2.5 rounded-xl bg-skin-200/80 dark:bg-skin-800 text-skin-800 dark:text-skin-100 hover:bg-skin-300 dark:hover:bg-skin-700 transition" aria-label="Kapat">
+                    <button id="closeModalBtn" type="button" class="p-2.5 rounded-xl bg-skin-200/80 dark:bg-skin-800 text-skin-800 dark:text-skin-100 hover:bg-skin-300 dark:hover:bg-skin-700 transition" aria-label="Kapat">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
@@ -346,9 +311,7 @@
                     </div>
 
                     <!-- Saat Satırları Listesi -->
-                    <div id="hourlyList" class="flex-1 overflow-y-auto divide-y divide-skin-200/80 dark:divide-skin-800/70 px-2 sm:px-3 py-1">
-                        <!-- JS ile 07:00 - 23:00 arası doldurulur -->
-                    </div>
+                    <div id="hourlyList" class="flex-1 overflow-y-auto divide-y divide-skin-200/80 dark:divide-skin-800/70 px-2 sm:px-3 py-1"></div>
                 </section>
 
                 <!-- SAĞ PANEL: Üstte Notlar + Altta Su/Kitap/Ders/Yürüyüş/Spor -->
@@ -490,105 +453,40 @@
         </div>
     </div>
 
-    <!-- iOS / iPadOS & CİHAZ KURULUM BİLGİ PENCERESİ -->
-    <div id="installAppModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-skin-900/45 dark:bg-black/65 backdrop-blur-xs">
-        <div class="bg-skin-50 dark:bg-[#221C18] w-full max-w-md rounded-3xl border border-skin-300 dark:border-skin-800 shadow-2xl p-5 sm:p-6 flex flex-col gap-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-skin-500 text-white flex items-center justify-center shadow-xs">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 id="installModalTitle" class="text-base sm:text-lg font-bold text-skin-900 dark:text-skin-50">iPhone & iPad Kurulumu</h3>
-                        <p id="installModalDeviceBadge" class="text-xs font-semibold text-skin-600 dark:text-skin-400">iPad / iPhone (Safari)</p>
-                    </div>
-                </div>
-                <button id="closeInstallModalBtn" type="button" class="p-2 rounded-xl bg-skin-200/80 dark:bg-skin-800 text-skin-800 dark:text-skin-200 hover:bg-skin-300 transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <div id="installModalSteps" class="bg-skin-100/80 dark:bg-[#2B231E] rounded-2xl border border-skin-300/80 dark:border-skin-800 p-4 text-xs sm:text-sm text-skin-900 dark:text-skin-100 space-y-2.5 leading-relaxed">
-                <!-- JS ile iOS / cihaz adımları doldurulur -->
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center gap-2 pt-1">
-                <button id="downloadOfflineHtmlBtn" type="button" class="w-full sm:flex-1 py-2.5 px-3 rounded-xl bg-skin-200 dark:bg-skin-800 text-skin-900 dark:text-skin-100 text-xs font-bold hover:bg-skin-300 dark:hover:bg-skin-700 transition flex items-center justify-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    <span id="downloadOfflineFileText">Dosyalar'a Kaydet</span>
-                </button>
-                <button id="installModalOkBtn" type="button" class="w-full sm:w-auto py-2.5 px-5 rounded-xl bg-skin-500 text-white text-xs font-bold hover:bg-skin-600 transition">
-                    <span id="installModalOkText">Tamam</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
     <script>
         // Çok Dilli Sözlük (TR / EN / DE)
         const I18N = {
             tr: {
                 appTitle: "Calendar",
                 appShortName: "Calendar",
-                installAppBtn: "İndir",
-                installModalTitle: "iPhone / iPad Ana Ekrana Ekle",
-                installModalOk: "Tamam",
-                downloadOfflineFile: "Dosyalar'a Kaydet",
-                installAlreadyStandalone: "Calendar zaten iOS ana ekranınıza kurulu ve tam ekran uygulama olarak çalışıyor.",
-                installDeviceIOS: "iPad / iPhone (Safari & Dosyalar)",
-                installStepsIOS: [
-                    "<b>Yöntem 1 (Ana Ekrana Uygulama Olarak Ekle):</b><br>1. Safari'de alt veya üst çubuktaki <b>Paylaş (□↑)</b> simgesine dokunun.<br>2. <b>'Ana Ekrana Ekle'</b> seçeneğine dokunup sağ üstten <b>'Ekle'</b> deyin.",
-                    "<b>Yöntem 2 (İnternetsiz Kullanım / Dosyalar):</b><br>Alttaki <b>'Dosyalar'a Kaydet'</b> butonuna basarak <code>Calendar.html</code> dosyasını iPhone/iPad <b>Dosyalar</b> uygulamasına indirebilir ve istediğiniz zaman dokunarak açabilirsiniz."
-                ],
-                installDeviceMac: "Mac (Safari / Chrome)",
-                installStepsMac: [
-                    "1. Safari'de üst menüden <b>Dosya → Dock'a Ekle</b> seçeneğine tıklayın.",
-                    "2. Chrome kullanıyorsanız adres çubuğunun sağındaki <b>Yükle</b> simgesine tıklayın."
-                ],
-                installDeviceAndroid: "Android Telefon / Tablet",
-                installStepsAndroid: [
-                    "1. Sağ üstteki <b>üç nokta (⋮)</b> menüsüne dokunun.",
-                    "2. <b>'Uygulamayı Yükle'</b> veya <b>'Ana Ekrana Ekle'</b> seçeneğine dokunup onaylayın."
-                ],
-                installDeviceDesktop: "Bilgisayar (Windows / Linux)",
-                installStepsDesktop: [
-                    "1. Adres çubuğunun sağ tarafındaki <b>Yükle (bilgisayar/artı)</b> simgesine tıklayın.",
-                    "2. Veya sağ üst menüden <b>'Uygulamayı Yükle'</b> seçeneğine tıklayarak masaüstüne indirin."
-                ],
                 pdfGuideBtn: "Kurulum PDF",
                 months: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
-                daysFull: ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"],
-                daysShort: ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
-                daysMini: ["P", "S", "Ç", "P", "C", "C", "P"],
+                weekdaysShort: ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+                weekdaysFull: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
+                weekdaysTiny: ["P", "S", "Ç", "P", "C", "C", "P"],
+                headerSubtitleMonth: "Yıllık görünüm için dokunun",
+                headerSubtitleYear: "1 yıllık görünüm • Aya dokunun",
                 todayBtn: "Bugün",
-                currentYearBtn: "Mevcut Yıl",
                 backToCurrentMonth: "Mevcut Aya Dön",
-                headerHintMonth: "1 yıllık görünüm için dokunun",
-                headerHintYear: "Aylık görünüme dönmek için dokunun",
-                yearOverviewHeading: "{year} Yıllık Takvim",
+                jumpCurrentYear: "Mevcut Yıl",
+                yearOverviewHeading: (y) => `${y} Yıllık Takvim`,
                 yearOverviewSub: "Girmek istediğiniz aya dokunun",
-                decadePickerTitle: "Geçmiş ve Gelecek Yıllar (2000 – 2050)",
-                closeText: "Kapat",
-                legendSchedule: "Saatlik Plan",
-                legendNote: "Not",
-                legendHabit: "Günlük Hedef",
-                legendStorage: "Veriler cihazınızda güvenle saklanır",
-                modalSubtitle: "Günlük program, notlar ve rutin takibi",
-                normalView: "Normal Görünüm",
+                decadePickerTitle: "Yıl Seçin (2000 – 2050)",
+                closeBtn: "Kapat",
+                modalDaySubtitle: "Günlük program, notlar ve rutin takibi",
+                normalViewBtn: "Normal Görünüm",
                 hourlyPlanTitle: "Saatlik Plan",
                 hourlyPlanHint: "Saate dokunup yazın",
                 hourPlaceholder: "Plan ekle...",
                 notesTitle: "Notlarım",
                 noteExpandHint: "Büyütmek için dokun",
-                expandBtn: "Genişlet (2/3)",
-                collapseBtn: "Küçült",
-                notePlaceholder: "Günün notlarını, düşüncelerini veya yapılacakları buraya yaz... (Kutuya dokunduğunda yazma alanı ekranın 2/3'ü kadar genişler)",
-                charCount: "{n} karakter",
+                noteExpandBtn: "Genişlet (2/3)",
+                noteShrinkBtn: "Küçült",
+                notePlaceholder: "Günün notlarını, düşüncelerini veya yapılacakları buraya yaz...",
+                charCount: (n) => `${n} karakter`,
                 autoSaved: "✓ Otomatik kaydediliyor",
                 habitsTitle: "Günlük Rutin & Hedefler",
-                habitsCompleted: "{done} / 5 Tamamlandı",
+                habitSummary: (done, total) => `${done} / ${total} Tamamlandı`,
                 waterLabel: "💧 Su Takibi",
                 waterAddBtn: "+1 Bardak (0.25L)",
                 bookLabel: "📖 Kitap Okuma",
@@ -603,354 +501,248 @@
                 sportSubLabel: "Günün antrenmanı tamamlandı mı?",
                 sportDone: "Tamamlandı",
                 sportNotDone: "Yapılmadı",
-                pdfDocTitle: "Calendar — Cihaza Uygulama Olarak Kurulum Kılavuzu (iOS, Android & Windows)",
-                pdfDocSubtitle: "Bu uygulama tam ekran (standalone) PWA altyapısına sahiptir. Aşağıdaki adımlarla iPhone, iPad, Android ve Windows cihazlarınıza gerçek bir uygulama gibi yükleyebilirsiniz.",
-                pdfSaveHint: "Bu pencereden 'PDF Olarak Kaydet' seçeneğini seçerek kılavuzu cihazınıza indirebilirsiniz.",
-                pdfPlatforms: [
-                    {
-                        name: "Apple iOS (iPad, iPhone & Mac)",
-                        steps: [
-                            "1. iPad veya iPhone'da uygulamayı Safari tarayıcısında bir https:// web bağlantısı üzerinden açın.",
-                            "2. Ekranın üstündeki veya altındaki Paylaş simgesine (kare içinden yukarı ok) dokunun.",
-                            "3. Açılan menüde aşağı kaydırıp 'Ana Ekrana Ekle' (Add to Home Screen) seçeneğine dokunun.",
-                            "4. Sağ üstteki 'Ekle' butonuna basın. Uygulama ana ekranınıza özel ikonuyla eklenecek ve Safari çubukları olmadan tam ekran açılacaktır.",
-                            "• Mac bilgisayarlarda Safari menüsünden Dosya → Dock'a Ekle (Add to Dock) adımını kullanabilirsiniz."
-                        ]
-                    },
-                    {
-                        name: "Android (Telefon & Tablet)",
-                        steps: [
-                            "1. Uygulamayı Google Chrome veya Samsung Internet tarayıcısında açın.",
-                            "2. Sağ üst köşedeki üç nokta (⋮) menüsüne dokunun.",
-                            "3. 'Uygulamayı Yükle' veya 'Ana Ekrana Ekle' seçeneğine dokunun.",
-                            "4. Açılan onay penceresinde 'Yükle' deyin. Uygulama ana ekranınıza bağımsız bir uygulama olarak kurulacaktır."
-                        ]
-                    },
-                    {
-                        name: "Windows (Bilgisayar - Chrome & Edge)",
-                        steps: [
-                            "1. Uygulamayı Google Chrome veya Microsoft Edge tarayıcısında açın.",
-                            "2. Adres çubuğunun sağ tarafındaki 'Yükle' (bilgisayar/artı) simgesine tıklayın veya sağ üstteki üç nokta menüsünden 'Uygulamayı Yükle'yi seçin.",
-                            "3. 'Yükle' butonuna onay verin.",
-                            "4. Uygulama Windows Başlat Menüsüne ve Masaüstüne eklenecek, tarayıcı sekmeleri olmadan kendi penceresinde açılacaktır."
-                        ]
-                    }
-                ],
+                noteBadge: "Not",
                 formatModalDate: (d, mName, y, dayName) => `${d} ${mName} ${y}, ${dayName}`
             },
             en: {
                 appTitle: "Calendar",
                 appShortName: "Calendar",
-                installAppBtn: "Download",
-                installModalTitle: "Add to iPhone / iPad Home Screen",
-                installModalOk: "Got it",
-                downloadOfflineFile: "Save to Files",
-                installAlreadyStandalone: "Calendar is already installed on your iOS Home Screen and running in full-screen mode.",
-                installDeviceIOS: "iPad / iPhone (Safari & Files)",
-                installStepsIOS: [
-                    "<b>Option 1 (Install as Home Screen App):</b><br>1. Tap the <b>Share (□↑)</b> button in Safari.<br>2. Tap <b>'Add to Home Screen'</b> and confirm with <b>'Add'</b>.",
-                    "<b>Option 2 (Offline via Apple Files):</b><br>Tap <b>'Save to Files'</b> below to save <code>Calendar.html</code> directly to your iPhone/iPad <b>Files</b> app for offline use."
-                ],
-                installDeviceMac: "Mac (Safari / Chrome)",
-                installStepsMac: [
-                    "1. In Safari, click <b>File → Add to Dock</b> in the top menu bar.",
-                    "2. In Chrome, click the <b>Install</b> icon on the right side of the address bar."
-                ],
-                installDeviceAndroid: "Android Phone / Tablet",
-                installStepsAndroid: [
-                    "1. Tap the <b>three-dot menu (⋮)</b> in the top-right corner.",
-                    "2. Tap <b>'Install app'</b> or <b>'Add to Home screen'</b> and confirm."
-                ],
-                installDeviceDesktop: "Computer (Windows / Linux)",
-                installStepsDesktop: [
-                    "1. Click the <b>Install</b> icon on the right side of the address bar.",
-                    "2. Or open the browser menu and select <b>'Install app'</b> to add it to your desktop."
-                ],
                 pdfGuideBtn: "Setup PDF",
                 months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-                daysFull: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                daysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-                daysMini: ["M", "T", "W", "T", "F", "S", "S"],
+                weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                weekdaysFull: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                weekdaysTiny: ["M", "T", "W", "T", "F", "S", "S"],
+                headerSubtitleMonth: "Tap for 1-year view",
+                headerSubtitleYear: "1-year view • Tap a month",
                 todayBtn: "Today",
-                currentYearBtn: "Current Year",
                 backToCurrentMonth: "Current Month",
-                headerHintMonth: "Tap for 1-year overview",
-                headerHintYear: "Tap to return to month view",
-                yearOverviewHeading: "{year} Yearly Calendar",
-                yearOverviewSub: "Tap any month to open it",
-                decadePickerTitle: "Past & Future Years (2000 – 2050)",
-                closeText: "Close",
-                legendSchedule: "Hourly Plan",
-                legendNote: "Note",
-                legendHabit: "Daily Goal",
-                legendStorage: "Data is saved locally on your device",
-                modalSubtitle: "Daily schedule, notes & routine tracker",
-                normalView: "Normal View",
+                jumpCurrentYear: "Current Year",
+                yearOverviewHeading: (y) => `${y} Annual Calendar`,
+                yearOverviewSub: "Tap any month to open",
+                decadePickerTitle: "Select Year (2000 – 2050)",
+                closeBtn: "Close",
+                modalDaySubtitle: "Daily schedule, notes & routine tracker",
+                normalViewBtn: "Normal View",
                 hourlyPlanTitle: "Hourly Schedule",
-                hourlyPlanHint: "Tap an hour to type",
+                hourlyPlanHint: "Tap an hour to write",
                 hourPlaceholder: "Add plan...",
                 notesTitle: "My Notes",
                 noteExpandHint: "Tap to expand",
-                expandBtn: "Expand (2/3)",
-                collapseBtn: "Collapse",
-                notePlaceholder: "Write your daily notes, thoughts, or tasks here... (Tapping expands this box to 2/3 of the screen)",
-                charCount: "{n} chars",
+                noteExpandBtn: "Expand (2/3)",
+                noteShrinkBtn: "Shrink",
+                notePlaceholder: "Write today's notes, thoughts, or tasks here...",
+                charCount: (n) => `${n} chars`,
                 autoSaved: "✓ Auto-saved",
                 habitsTitle: "Daily Routine & Goals",
-                habitsCompleted: "{done} / 5 Completed",
+                habitSummary: (done, total) => `${done} / ${total} Done`,
                 waterLabel: "💧 Water Intake",
                 waterAddBtn: "+1 Glass (0.25L)",
-                bookLabel: "📖 Book Reading",
+                bookLabel: "📖 Reading",
                 bookUnit: "pg",
                 bookAddBtn: "+5 Pages",
-                studyLabel: "📚 Study Session",
+                studyLabel: "📚 Study",
                 minUnit: "min",
                 studyAddBtn: "+15 min",
                 walkLabel: "🚶 Walking",
                 walkAddBtn: "+10 min",
                 sportLabel: "🏋️ Workout / Sport",
-                sportSubLabel: "Did you complete today's workout?",
+                sportSubLabel: "Completed today's workout?",
                 sportDone: "Completed",
                 sportNotDone: "Not Yet",
-                pdfDocTitle: "Calendar — App Installation Guide (iOS, Android & Windows)",
-                pdfDocSubtitle: "This planner is built as a standalone Progressive Web App (PWA). Follow the steps below to install it on your iPhone, iPad, Android, or Windows device like a native app.",
-                pdfSaveHint: "Choose 'Save as PDF' in the print dialog to download this guide to your device.",
-                pdfPlatforms: [
-                    {
-                        name: "Apple iOS (iPad, iPhone & Mac)",
-                        steps: [
-                            "1. Open the planner via an https:// web link in Safari on your iPad or iPhone.",
-                            "2. Tap the Share button (square with an upward arrow) in the toolbar.",
-                            "3. Scroll down and tap 'Add to Home Screen'.",
-                            "4. Tap 'Add' in the top-right corner. The app icon will appear on your Home Screen and launch full-screen without browser bars.",
-                            "• On Mac (Safari), click File → Add to Dock in the top menu bar."
-                        ]
-                    },
-                    {
-                        name: "Android (Phone & Tablet)",
-                        steps: [
-                            "1. Open the planner in Google Chrome or Samsung Internet.",
-                            "2. Tap the three-dot menu (⋮) in the top-right corner.",
-                            "3. Tap 'Install app' or 'Add to Home screen'.",
-                            "4. Confirm by tapping 'Install'. It will be installed to your Home Screen as a standalone app."
-                        ]
-                    },
-                    {
-                        name: "Windows (PC - Chrome & Edge)",
-                        steps: [
-                            "1. Open the planner in Google Chrome or Microsoft Edge.",
-                            "2. Click the 'Install' icon on the right side of the address bar, or open the browser menu (⋮ / ⋯) and select 'Install app'.",
-                            "3. Click 'Install' to confirm.",
-                            "4. The planner will be added to your Windows Start Menu and Desktop, opening in its own dedicated app window."
-                        ]
-                    }
-                ],
+                noteBadge: "Note",
                 formatModalDate: (d, mName, y, dayName) => `${dayName}, ${mName} ${d}, ${y}`
             },
             de: {
                 appTitle: "Calendar",
                 appShortName: "Calendar",
-                installAppBtn: "Herunterladen",
-                installModalTitle: "Auf iPhone / iPad Startbildschirm",
-                installModalOk: "Verstanden",
-                downloadOfflineFile: "In Dateien sichern",
-                installAlreadyStandalone: "Calendar ist bereits auf Ihrem iOS-Home-Bildschirm installiert und läuft im Vollbildmodus.",
-                installDeviceIOS: "iPad / iPhone (Safari & Dateien)",
-                installStepsIOS: [
-                    "<b>Option 1 (Als Home-Bildschirm-App):</b><br>1. Tippen Sie in Safari auf das <b>Teilen-Symbol (□↑)</b>.<br>2. Wählen Sie <b>„Zum Home-Bildschirm“</b> und bestätigen Sie mit <b>„Hinzufügen“</b>.",
-                    "<b>Option 2 (Offline über Apple Dateien):</b><br>Tippen Sie unten auf <b>„In Dateien sichern“</b>, um <code>Calendar.html</code> direkt in Ihrer iPhone/iPad <b>Dateien</b>-App zu speichern."
-                ],
-                installDeviceMac: "Mac (Safari / Chrome)",
-                installStepsMac: [
-                    "1. Wählen Sie in Safari oben <b>Ablage → Zum Dock hinzufügen</b>.",
-                    "2. Klicken Sie in Chrome rechts in der Adressleiste auf <b>App installieren</b>."
-                ],
-                installDeviceAndroid: "Android Smartphone / Tablet",
-                installStepsAndroid: [
-                    "1. Tippen Sie oben rechts auf das <b>Drei-Punkte-Menü (⋮)</b>.",
-                    "2. Wählen Sie <b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b>."
-                ],
-                installDeviceDesktop: "Computer (Windows / Linux)",
-                installStepsDesktop: [
-                    "1. Klicken Sie rechts in der Adressleiste auf das Symbol <b>App installieren</b>.",
-                    "2. Oder wählen Sie im Browser-Menü <b>„App installieren“</b>."
-                ],
                 pdfGuideBtn: "Anleitung PDF",
                 months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
-                daysFull: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
-                daysShort: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
-                daysMini: ["M", "D", "M", "D", "F", "S", "S"],
+                weekdaysShort: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+                weekdaysFull: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
+                weekdaysTiny: ["M", "D", "M", "D", "F", "S", "S"],
+                headerSubtitleMonth: "Tippen für Jahresansicht",
+                headerSubtitleYear: "Jahresansicht • Monat wählen",
                 todayBtn: "Heute",
-                currentYearBtn: "Aktuelles Jahr",
                 backToCurrentMonth: "Aktueller Monat",
-                headerHintMonth: "Für Jahresübersicht tippen",
-                headerHintYear: "Zurück zur Monatsansicht",
-                yearOverviewHeading: "Jahreskalender {year}",
+                jumpCurrentYear: "Aktuelles Jahr",
+                yearOverviewHeading: (y) => `Jahreskalender ${y}`,
                 yearOverviewSub: "Tippen Sie auf einen Monat",
-                decadePickerTitle: "Vergangene & zukünftige Jahre (2000 – 2050)",
-                closeText: "Schließen",
-                legendSchedule: "Stundenplan",
-                legendNote: "Notiz",
-                legendHabit: "Tagesziel",
-                legendStorage: "Daten werden sicher auf Ihrem Gerät gespeichert",
-                modalSubtitle: "Tagesablauf, Notizen & Routinen",
-                normalView: "Normale Ansicht",
+                decadePickerTitle: "Jahr wählen (2000 – 2050)",
+                closeBtn: "Schließen",
+                modalDaySubtitle: "Tagesplan, Notizen & Routinen",
+                normalViewBtn: "Normale Ansicht",
                 hourlyPlanTitle: "Stundenplan",
                 hourlyPlanHint: "Stunde antippen",
-                hourPlaceholder: "Termin hinzufügen...",
+                hourPlaceholder: "Plan hinzufügen...",
                 notesTitle: "Meine Notizen",
-                noteExpandHint: "Zum Vergrößern tippen",
-                expandBtn: "Vergrößern (2/3)",
-                collapseBtn: "Verkleinern",
-                notePlaceholder: "Schreiben Sie hier Ihre Tagesnotizen oder Gedanken... (Beim Antippen vergrößert sich das Feld auf 2/3)",
-                charCount: "{n} Zeichen",
+                noteExpandHint: "Tippen zum Vergrößern",
+                noteExpandBtn: "Vergrößern (2/3)",
+                noteShrinkBtn: "Verkleinern",
+                notePlaceholder: "Notizen, Gedanken oder Aufgaben für heute...",
+                charCount: (n) => `${n} Zeichen`,
                 autoSaved: "✓ Automatisch gespeichert",
                 habitsTitle: "Tägliche Routinen & Ziele",
-                habitsCompleted: "{done} / 5 Erledigt",
-                waterLabel: "💧 Wasser trinken",
-                waterAddBtn: "+1 Glas (0,25L)",
-                bookLabel: "📖 Buch lesen",
+                habitSummary: (done, total) => `${done} / ${total} Erledigt`,
+                waterLabel: "💧 Wasserziel",
+                waterAddBtn: "+1 Glas (0.25L)",
+                bookLabel: "📖 Lesen",
                 bookUnit: "S.",
                 bookAddBtn: "+5 Seiten",
                 studyLabel: "📚 Lernen",
-                minUnit: "Min.",
-                studyAddBtn: "+15 Min.",
+                minUnit: "Min",
+                studyAddBtn: "+15 Min",
                 walkLabel: "🚶 Spaziergang",
-                walkAddBtn: "+10 Min.",
+                walkAddBtn: "+10 Min",
                 sportLabel: "🏋️ Sport / Training",
-                sportSubLabel: "Heutiges Training abgeschlossen?",
+                sportSubLabel: "Heutiges Training erledigt?",
                 sportDone: "Erledigt",
                 sportNotDone: "Offen",
-                pdfDocTitle: "Calendar — App-Installationsanleitung (iOS, Android & Windows)",
-                pdfDocSubtitle: "Dieser Planer ist als eigenständige Progressive Web App (PWA) eingerichtet. Mit diesen Schritten installieren Sie ihn wie eine native App auf Ihren Geräten.",
-                pdfSaveHint: "Wählen Sie im Druckdialog „Als PDF speichern“, um diese Anleitung herunterzuladen.",
-                pdfPlatforms: [
-                    {
-                        name: "Apple iOS (iPad, iPhone & Mac)",
-                        steps: [
-                            "1. Öffnen Sie den Planer auf Ihrem iPad oder iPhone über einen https://-Weblink im Safari-Browser.",
-                            "2. Tippen Sie auf das Teilen-Symbol (Quadrat mit Pfeil nach oben).",
-                            "3. Scrollen Sie nach unten und wählen Sie „Zum Home-Bildschirm“.",
-                            "4. Tippen Sie oben rechts auf „Hinzufügen“. Die App startet nun im Vollbildmodus ohne Browserleisten.",
-                            "• Auf dem Mac (Safari): Wählen Sie oben im Menü Ablage → Zum Dock hinzufügen."
-                        ]
-                    },
-                    {
-                        name: "Android (Smartphone & Tablet)",
-                        steps: [
-                            "1. Öffnen Sie den Planer in Google Chrome oder Samsung Internet.",
-                            "2. Tippen Sie oben rechts auf das Drei-Punkte-Menü (⋮).",
-                            "3. Wählen Sie „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
-                            "4. Bestätigen Sie mit „Installieren“. Der Planer wird als eigenständige App eingerichtet."
-                        ]
-                    },
-                    {
-                        name: "Windows (PC - Chrome & Edge)",
-                        steps: [
-                            "1. Öffnen Sie den Planer in Google Chrome oder Microsoft Edge.",
-                            "2. Klicken Sie rechts in der Adressleiste auf das Symbol „App installieren“ oder wählen Sie im Menü „App installieren“.",
-                            "3. Bestätigen Sie mit „Installieren“.",
-                            "4. Die App erscheint im Windows-Startmenü und auf dem Desktop und öffnet sich in einem eigenen Fenster."
-                        ]
-                    }
-                ],
+                noteBadge: "Notiz",
                 formatModalDate: (d, mName, y, dayName) => `${dayName}, ${d}. ${mName} ${y}`
             }
         };
 
-        const HOURS = Array.from({ length: 17 }, (_, i) => `${String(i + 7).padStart(2, '0')}:00`); // 07:00 - 23:00
-
-        // Uygulama Durumu
-        const today = new Date();
-        let currentYear = today.getFullYear();
-        let currentMonth = today.getMonth();
-        let selectedDateKey = formatDateKey(today);
-        let isNoteExpanded = false;
-        let currentView = 'month'; // 'month' | 'year'
-        let currentLang = localStorage.getItem('warm_planner_lang') || 'tr';
-        if (!I18N[currentLang]) currentLang = 'tr';
-
-        // Varsayılan Günlük Hedefler
-        const TARGETS = {
+        const HOURS = Array.from({ length: 17 }, (_, i) => `${String(i + 7).padStart(2, '0')}:00`);
+        const HABIT_TARGETS = {
             water: 2.5,
             book: 30,
             study: 120,
             walk: 40
         };
 
-        // 4 Farklı Gün Renk Paleti (Aylık & Yıllık Görünüm Sınıfları)
-        const DAY_COLORS = {
+        const DAY_COLOR_STYLES = {
             rose: {
-                monthCard: 'bg-rose-200/90 dark:bg-rose-900/55 border-rose-400 dark:border-rose-700 hover:bg-rose-200 dark:hover:bg-rose-900/70',
-                yearDay: 'bg-rose-400 text-white font-bold',
-                yearStripDot: 'bg-rose-400'
+                monthCard: 'bg-rose-100/90 dark:bg-rose-950/55 border-rose-300 dark:border-rose-700',
+                yearCell: 'bg-rose-400 text-white font-bold shadow-xs'
             },
             amber: {
-                monthCard: 'bg-amber-200/90 dark:bg-amber-900/55 border-amber-400 dark:border-amber-700 hover:bg-amber-200 dark:hover:bg-amber-900/70',
-                yearDay: 'bg-amber-400 text-skin-900 font-bold',
-                yearStripDot: 'bg-amber-400'
+                monthCard: 'bg-amber-100/90 dark:bg-amber-950/55 border-amber-300 dark:border-amber-700',
+                yearCell: 'bg-amber-400 text-skin-900 font-bold shadow-xs'
             },
             emerald: {
-                monthCard: 'bg-emerald-200/90 dark:bg-emerald-900/55 border-emerald-400 dark:border-emerald-700 hover:bg-emerald-200 dark:hover:bg-emerald-900/70',
-                yearDay: 'bg-emerald-500 text-white font-bold',
-                yearStripDot: 'bg-emerald-500'
+                monthCard: 'bg-emerald-100/90 dark:bg-emerald-950/55 border-emerald-300 dark:border-emerald-700',
+                yearCell: 'bg-emerald-500 text-white font-bold shadow-xs'
             },
             sky: {
-                monthCard: 'bg-sky-200/90 dark:bg-sky-900/55 border-sky-400 dark:border-sky-700 hover:bg-sky-200 dark:hover:bg-sky-900/70',
-                yearDay: 'bg-sky-500 text-white font-bold',
-                yearStripDot: 'bg-sky-500'
+                monthCard: 'bg-sky-100/90 dark:bg-sky-950/55 border-sky-300 dark:border-sky-700',
+                yearCell: 'bg-sky-500 text-white font-bold shadow-xs'
             }
         };
 
-        function t(key) {
-            return I18N[currentLang][key];
+        let currentLang = localStorage.getItem('skin_planner_lang') || 'tr';
+        if (!I18N[currentLang]) currentLang = 'tr';
+
+        let currentDate = new Date();
+        let viewMode = 'month';
+        let selectedDateKey = null;
+        let isNoteExpanded = false;
+        let isDecadeGridOpen = false;
+        let plannerData = {};
+
+        try {
+            const saved = localStorage.getItem('skin_daily_planner_v1');
+            if (saved) plannerData = JSON.parse(saved);
+        } catch (e) {
+            plannerData = {};
         }
 
-        // Dil Değiştirme ve Tüm Arayüzü Güncelleme
-        function setLanguage(lang) {
-            if (!I18N[lang]) return;
+        function t(key, ...args) {
+            const val = I18N[currentLang][key];
+            return typeof val === 'function' ? val(...args) : val;
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('skin_daily_planner_v1', JSON.stringify(plannerData));
+            } catch (e) {}
+        }
+
+        function formatDateKey(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseDateKey(key) {
+            const [y, m, d] = key.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function getDayRecord(key) {
+            if (!plannerData[key]) {
+                plannerData[key] = {
+                    color: null,
+                    schedule: {},
+                    note: '',
+                    habits: {
+                        water: 0,
+                        book: 0,
+                        study: 0,
+                        walk: 0,
+                        sport: false
+                    }
+                };
+            }
+            if (!plannerData[key].habits) {
+                plannerData[key].habits = { water: 0, book: 0, study: 0, walk: 0, sport: false };
+            }
+            if (!plannerData[key].schedule) {
+                plannerData[key].schedule = {};
+            }
+            return plannerData[key];
+        }
+
+        function hasAnyActivity(key) {
+            const rec = plannerData[key];
+            if (!rec) return { hasSchedule: false, hasNote: false, hasHabit: false, color: null };
+            const hasSchedule = rec.schedule && Object.values(rec.schedule).some(v => v && v.trim() !== '');
+            const hasNote = rec.note && rec.note.trim() !== '';
+            const h = rec.habits || {};
+            const hasHabit = (h.water > 0) || (h.book > 0) || (h.study > 0) || (h.walk > 0) || !!h.sport;
+            return { hasSchedule, hasNote, hasHabit, color: rec.color || null };
+        }
+
+        function yearHasAnyData(year) {
+            const prefix = `${year}-`;
+            return Object.keys(plannerData).some(k => {
+                if (!k.startsWith(prefix)) return false;
+                const info = hasAnyActivity(k);
+                return info.hasSchedule || info.hasNote || info.hasHabit || !!info.color;
+            });
+        }
+
+        // Dil Değiştirme ve Arayüz Güncelleme
+        function applyLanguage(lang) {
             currentLang = lang;
-            localStorage.setItem('warm_planner_lang', lang);
+            localStorage.setItem('skin_planner_lang', lang);
             document.documentElement.lang = lang;
             document.title = t('appTitle');
 
-            // iOS Ana Ekran Başlığını Güncelle
-            const appleTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-            if (appleTitleMeta) appleTitleMeta.setAttribute('content', t('appShortName'));
-
-            // Dil butonları aktiflik görünümü
             document.querySelectorAll('.lang-btn').forEach(btn => {
-                if (btn.dataset.lang === lang) {
-                    btn.className = "lang-btn px-2 py-1.5 rounded-lg bg-skin-500 text-white transition shadow-2xs";
-                } else {
-                    btn.className = "lang-btn px-2 py-1.5 rounded-lg text-skin-700 dark:text-skin-300 hover:bg-skin-200 dark:hover:bg-skin-800 transition";
-                }
+                const active = btn.dataset.lang === lang;
+                btn.className = active
+                    ? 'lang-btn px-2 py-1.5 rounded-lg transition bg-skin-500 text-white shadow-xs'
+                    : 'lang-btn px-2 py-1.5 rounded-lg transition text-skin-700 dark:text-skin-300 hover:bg-skin-200/70 dark:hover:bg-skin-800';
             });
 
-            // Statik metinleri güncelle
             document.getElementById('todayBtn').textContent = t('todayBtn');
-            document.getElementById('jumpCurrentYearBtn').textContent = t('currentYearBtn');
             document.getElementById('backToCurrentMonthLabel').textContent = t('backToCurrentMonth');
+            document.getElementById('jumpCurrentYearBtn').textContent = t('jumpCurrentYear');
+            document.getElementById('yearOverviewSub').textContent = t('yearOverviewSub');
             document.getElementById('decadePickerTitle').textContent = t('decadePickerTitle');
-            document.getElementById('closeDecadeGridBtn').textContent = t('closeText');
-            document.getElementById('legendSchedule').textContent = t('legendSchedule');
-            document.getElementById('legendNote').textContent = t('legendNote');
-            document.getElementById('legendHabit').textContent = t('legendHabit');
-            document.getElementById('legendStorageNote').textContent = t('legendStorage');
+            document.getElementById('closeDecadeGridBtn').textContent = t('closeBtn');
 
-            // Modal metinleri
-            document.getElementById('modalDaySubtitle').textContent = t('modalSubtitle');
-            document.getElementById('normalViewBtnText').textContent = t('normalView');
+            document.getElementById('modalDaySubtitle').textContent = t('modalDaySubtitle');
+            document.getElementById('normalViewBtnText').textContent = t('normalViewBtn');
             document.getElementById('hourlyPlanTitle').textContent = t('hourlyPlanTitle');
             document.getElementById('hourlyPlanHint').textContent = t('hourlyPlanHint');
             document.getElementById('notesTitle').textContent = t('notesTitle');
             document.getElementById('noteExpandHint').textContent = t('noteExpandHint');
-            document.getElementById('toggleNoteExpandBtn').textContent = isNoteExpanded ? t('collapseBtn') : t('expandBtn');
+            document.getElementById('toggleNoteExpandBtn').textContent = isNoteExpanded ? t('noteShrinkBtn') : t('noteExpandBtn');
             document.getElementById('dailyNoteTextarea').placeholder = t('notePlaceholder');
             document.getElementById('noteAutoSavedText').textContent = t('autoSaved');
             document.getElementById('habitsTitle').textContent = t('habitsTitle');
-
-            // Rutin kartları
             document.getElementById('waterLabel').textContent = t('waterLabel');
             document.getElementById('waterAddBtn').textContent = t('waterAddBtn');
             document.getElementById('bookLabel').textContent = t('bookLabel');
@@ -964,409 +756,282 @@
             document.getElementById('sportLabel').textContent = t('sportLabel');
             document.getElementById('sportSubLabel').textContent = t('sportSubLabel');
 
-            // PWA kurulum & PDF buton metinleri
-            document.getElementById('installAppBtnText').textContent = t('installAppBtn');
             document.getElementById('pdfGuideBtnText').textContent = t('pdfGuideBtn');
-            document.getElementById('installModalTitle').textContent = t('installModalTitle');
-            document.getElementById('installModalOkText').textContent = t('installModalOk');
-            document.getElementById('downloadOfflineFileText').textContent = t('downloadOfflineFile');
             updatePWAManifest();
 
             // Haftanın günleri başlığı
-            const weekdayHeaderRow = document.getElementById('weekdayHeaderRow');
-            weekdayHeaderRow.innerHTML = t('daysShort').map((day, idx) => `
-                <div class="text-xs font-semibold ${idx >= 5 ? 'text-skin-500 dark:text-skin-400' : 'text-skin-700 dark:text-skin-400'} py-1">${day}</div>
+            const weekdayRow = document.getElementById('weekdayHeaderRow');
+            weekdayRow.innerHTML = I18N[currentLang].weekdaysShort.map((day, idx) => `
+                <div class="text-xs font-semibold uppercase tracking-wider py-1.5 ${idx >= 5 ? 'text-skin-600 dark:text-skin-400' : 'text-skin-700 dark:text-skin-300'}">${day}</div>
             `).join('');
 
-            // Aktif görünümü yeniden çiz
-            if (currentView === 'month') {
-                renderCalendar();
-            } else {
-                renderYearOverview();
-            }
-
-            // Eğer gün modalı açıksa içini güncelle
-            if (!document.getElementById('dayModal').classList.contains('hidden')) {
-                const dateObj = parseDateKey(selectedDateKey);
-                const mName = t('months')[dateObj.getMonth()];
-                const dName = t('daysFull')[dateObj.getDay()];
-                document.getElementById('modalDateTitle').textContent = t('formatModalDate')(dateObj.getDate(), mName, dateObj.getFullYear(), dName);
-                const rec = getDayRecord(selectedDateKey);
-                renderHourlyList(rec);
-                renderHabits(rec);
-                updateNoteCharCount(document.getElementById('dailyNoteTextarea').value);
+            renderActiveView();
+            if (selectedDateKey && !document.getElementById('dayModal').classList.contains('hidden')) {
+                openDayModal(selectedDateKey);
             }
         }
 
-        // Görünüm Geçişi: Aylık Görünüm <-> 1 Yıllık Genel Bakış
-        function switchView(targetView, animate = true) {
-            currentView = targetView;
+        // Görünüm Geçişleri (Aylık <-> 1 Yıllık)
+        function switchViewMode(mode) {
+            viewMode = mode;
             const monthContainer = document.getElementById('monthViewContainer');
             const yearContainer = document.getElementById('yearViewContainer');
             const zoomIcon = document.getElementById('headerZoomIcon');
 
-            if (targetView === 'year') {
+            if (mode === 'year') {
                 monthContainer.classList.add('hidden');
                 yearContainer.classList.remove('hidden');
-                yearContainer.classList.add('flex');
-                if (animate) {
-                    yearContainer.classList.remove('animate-zoom-out', 'animate-zoom-in');
-                    void yearContainer.offsetWidth;
-                    yearContainer.classList.add('animate-zoom-out');
-                }
+                yearContainer.classList.add('flex', 'animate-zoom-out');
                 zoomIcon.classList.add('rotate-180');
-                renderYearOverview();
             } else {
                 yearContainer.classList.add('hidden');
                 yearContainer.classList.remove('flex');
                 monthContainer.classList.remove('hidden');
-                if (animate) {
-                    monthContainer.classList.remove('animate-zoom-out', 'animate-zoom-in');
-                    void monthContainer.offsetWidth;
-                    monthContainer.classList.add('animate-zoom-in');
-                }
+                monthContainer.classList.add('animate-zoom-in');
                 zoomIcon.classList.remove('rotate-180');
-                renderCalendar();
             }
+            renderActiveView();
         }
 
-        // Yerel Depolama (localStorage) Okuma/Yazma
-        function getStorageData() {
-            try {
-                return JSON.parse(localStorage.getItem('warm_planner_data_v1')) || {};
-            } catch (e) {
-                return {};
-            }
-        }
+        function renderActiveView() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const monthName = I18N[currentLang].months[month];
 
-        function saveStorageData(data) {
-            try {
-                localStorage.setItem('warm_planner_data_v1', JSON.stringify(data));
-            } catch (e) {
-                console.error("Kayıt hatası:", e);
-            }
-        }
-
-        function getDayRecord(dateKey) {
-            const all = getStorageData();
-            if (!all[dateKey]) {
-                all[dateKey] = {
-                    hours: {},
-                    note: "",
-                    color: null,
-                    habits: {
-                        water: 0,
-                        book: 0,
-                        study: 0,
-                        walk: 0,
-                        sport: false
-                    }
-                };
-            }
-            return all[dateKey];
-        }
-
-        function saveDayRecord(dateKey, record) {
-            const all = getStorageData();
-            all[dateKey] = record;
-            saveStorageData(all);
-            if (currentView === 'month') {
-                renderCalendar();
+            if (viewMode === 'month') {
+                document.getElementById('monthYearTitle').textContent = `${monthName} ${year}`;
+                document.getElementById('headerSubtitle').textContent = t('headerSubtitleMonth');
+                renderMonthCalendar();
             } else {
-                renderYearOverview();
+                document.getElementById('monthYearTitle').textContent = `${year}`;
+                document.getElementById('headerSubtitle').textContent = t('headerSubtitleYear');
+                renderYearCalendar();
             }
         }
 
-        function formatDateKey(dateObj) {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function parseDateKey(dateKey) {
-            const [y, m, d] = dateKey.split('-').map(Number);
-            return new Date(y, m - 1, d);
-        }
-
-        // Aylık Takvim Izgarasını Çiz
-        function renderCalendar() {
-            const title = document.getElementById('monthYearTitle');
-            title.textContent = `${t('months')[currentMonth]} ${currentYear}`;
-            document.getElementById('headerSubtitle').textContent = t('headerHintMonth');
-
+        // 1. AYLIK TAKVİM ÇİZİMİ
+        function renderMonthCalendar() {
             const grid = document.getElementById('calendarGrid');
-            grid.innerHTML = '';
-
-            const firstDayOfMonth = new Date(currentYear, currentMonth, 1);
-            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-            let startDayIndex = firstDayOfMonth.getDay() - 1; // Pazartesi = 0
-            if (startDayIndex < 0) startDayIndex = 6;
-
-            const allData = getStorageData();
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
             const todayKey = formatDateKey(new Date());
 
-            // Önceki ayın boş hücreleri
-            for (let i = 0; i < startDayIndex; i++) {
-                const emptyCell = document.createElement('div');
-                emptyCell.className = 'rounded-2xl bg-skin-100/40 dark:bg-[#1E1916]/40 border border-transparent min-h-[64px] sm:min-h-[82px]';
-                grid.appendChild(emptyCell);
-            }
+            const firstDayOfMonth = new Date(year, month, 1);
+            let startWeekday = firstDayOfMonth.getDay() - 1;
+            if (startWeekday < 0) startWeekday = 6;
 
-            // Ayın günleri
-            for (let day = 1; day <= daysInMonth; day++) {
-                const dateObj = new Date(currentYear, currentMonth, day);
-                const dateKey = formatDateKey(dateObj);
-                const isToday = dateKey === todayKey;
-                const rec = allData[dateKey];
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
 
-                const hasHours = rec && rec.hours && Object.values(rec.hours).some(v => v && v.trim() !== "");
-                const hasNote = rec && rec.note && rec.note.trim() !== "";
-                const hasHabit = rec && rec.habits && (
-                    rec.habits.water > 0 ||
-                    rec.habits.book > 0 ||
-                    rec.habits.study > 0 ||
-                    rec.habits.walk > 0 ||
-                    rec.habits.sport === true
-                );
-                const dayColorKey = rec && rec.color && DAY_COLORS[rec.color] ? rec.color : null;
+            let html = '';
 
-                // İlk dolu saatlik plan önizlemesi
-                let firstHourPreview = "";
-                if (hasHours) {
-                    const firstEntry = Object.entries(rec.hours).find(([_, v]) => v && v.trim() !== "");
-                    if (firstEntry) firstHourPreview = `${firstEntry[0]} ${firstEntry[1]}`;
-                }
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.setAttribute('aria-label', `${day} ${t('months')[currentMonth]} ${currentYear}`);
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openDayModal(dateKey);
-                });
-
-                let cardSurfaceClass = 'bg-[#FFFDF9] dark:bg-[#2A221D] border-skin-300/70 dark:border-skin-800/80 hover:border-skin-500 hover:bg-skin-100/80 dark:hover:bg-[#322923]';
-                if (dayColorKey) {
-                    cardSurfaceClass = `${DAY_COLORS[dayColorKey].monthCard} ${isToday ? 'ring-2 ring-skin-600/60' : ''}`;
-                } else if (isToday) {
-                    cardSurfaceClass = 'bg-skin-200/90 dark:bg-skin-800/60 border-skin-500 ring-1 ring-skin-500/40 shadow-xs';
-                }
-
-                btn.className = `group relative rounded-2xl p-2 sm:p-2.5 text-left transition-all duration-200 flex flex-col justify-between min-h-[64px] sm:min-h-[84px] border active:scale-95 ${cardSurfaceClass}`;
-
-                btn.innerHTML = `
-                    <div class="pointer-events-none flex items-center justify-between w-full">
-                        <span class="text-xs sm:text-sm font-bold ${isToday ? 'w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-skin-500 text-white flex items-center justify-center' : 'text-skin-900 dark:text-skin-100'}">
-                            ${day}
-                        </span>
-                        <div class="flex items-center gap-1">
-                            ${hasHours ? '<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-skin-500"></span>' : ''}
-                            ${hasNote ? '<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-600"></span>' : ''}
-                            ${hasHabit ? '<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-600"></span>' : ''}
-                        </div>
-                    </div>
-                    <div class="pointer-events-none w-full mt-1 overflow-hidden">
-                        ${firstHourPreview ? `<p class="hidden sm:block text-[11px] text-skin-700 dark:text-skin-300 truncate">${escapeHtml(firstHourPreview)}</p>` : ''}
-                        ${!firstHourPreview && hasNote ? `<p class="hidden sm:block text-[11px] text-amber-800/80 dark:text-amber-300/80 truncate">${escapeHtml(rec.note)}</p>` : ''}
+            // Önceki ayın son günleri
+            for (let i = startWeekday - 1; i >= 0; i--) {
+                const dayNum = daysInPrevMonth - i;
+                html += `
+                    <div class="rounded-2xl p-2 sm:p-3 bg-skin-100/40 dark:bg-[#1E1916] border border-transparent opacity-40 flex flex-col justify-between min-h-[58px] sm:min-h-[82px]">
+                        <span class="text-xs sm:text-sm font-medium text-skin-600 dark:text-skin-500">${dayNum}</span>
                     </div>
                 `;
-
-                grid.appendChild(btn);
             }
+
+            // Mevcut ayın günleri
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateObj = new Date(year, month, day);
+                const key = formatDateKey(dateObj);
+                const isToday = key === todayKey;
+                const activity = hasAnyActivity(key);
+                const rec = plannerData[key];
+                const colorStyle = activity.color ? DAY_COLOR_STYLES[activity.color] : null;
+
+                let firstTaskPreview = '';
+                if (rec && rec.schedule) {
+                    const filledHour = HOURS.find(h => rec.schedule[h] && rec.schedule[h].trim() !== '');
+                    if (filledHour) firstTaskPreview = `${filledHour} ${rec.schedule[filledHour]}`;
+                }
+
+                const baseCardClass = colorStyle
+                    ? colorStyle.monthCard
+                    : (isToday
+                        ? 'bg-skin-200/90 dark:bg-[#332923] border-skin-500 dark:border-skin-400 shadow-xs'
+                        : 'bg-skin-100/70 dark:bg-[#2A221D] border-skin-300/70 dark:border-skin-800/80 hover:bg-skin-200/70 dark:hover:bg-[#322923]');
+
+                html += `
+                    <button type="button" onclick="openDayModal('${key}')" class="group text-left rounded-2xl p-2 sm:p-3 border transition-all duration-150 active:scale-95 flex flex-col justify-between min-h-[58px] sm:min-h-[82px] ${baseCardClass}">
+                        <div class="w-full flex items-center justify-between pointer-events-none">
+                            <span class="text-xs sm:text-sm font-bold ${isToday ? 'w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-skin-500 text-white flex items-center justify-center' : 'text-skin-900 dark:text-skin-100'}">${day}</span>
+                            <div class="flex items-center gap-1">
+                                ${activity.hasSchedule ? '<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-skin-500"></span>' : ''}
+                                ${activity.hasNote ? '<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-600"></span>' : ''}
+                                ${activity.hasHabit ? '<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-600"></span>' : ''}
+                            </div>
+                        </div>
+                        <div class="w-full mt-1 pointer-events-none overflow-hidden">
+                            ${firstTaskPreview ? `<p class="hidden sm:block text-[11px] truncate text-skin-800 dark:text-skin-200 font-medium">${escapeHtml(firstTaskPreview)}</p>` : ''}
+                            ${!firstTaskPreview && activity.hasNote ? `<p class="hidden sm:block text-[11px] truncate text-amber-800 dark:text-amber-300">${escapeHtml(rec.note)}</p>` : ''}
+                        </div>
+                    </button>
+                `;
+            }
+
+            // Izgarayı 35 veya 42 hücreye tamamla
+            const totalCells = startWeekday + daysInMonth;
+            const remainingCells = totalCells <= 35 ? 35 - totalCells : 42 - totalCells;
+            for (let nextDay = 1; nextDay <= remainingCells; nextDay++) {
+                html += `
+                    <div class="rounded-2xl p-2 sm:p-3 bg-skin-100/40 dark:bg-[#1E1916] border border-transparent opacity-40 flex flex-col justify-between min-h-[58px] sm:min-h-[82px]">
+                        <span class="text-xs sm:text-sm font-medium text-skin-600 dark:text-skin-500">${nextDay}</span>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
         }
 
-        // 1 Yıllık Genel Bakış (12 Ay Mini Takvimleri + Geçmiş/Gelecek Yıl Seçici) Çiz
-        function renderYearOverview() {
-            const title = document.getElementById('monthYearTitle');
-            title.textContent = `${currentYear}`;
-            document.getElementById('headerSubtitle').textContent = t('headerHintYear');
-            document.getElementById('yearOverviewHeading').textContent = t('yearOverviewHeading').replace('{year}', currentYear);
-            document.getElementById('yearOverviewSub').textContent = t('yearOverviewSub');
-
-            const allData = getStorageData();
+        // 2. 1 YILLIK TAKVİM ÇİZİMİ
+        function renderYearCalendar() {
+            const year = currentDate.getFullYear();
             const now = new Date();
             const todayKey = formatDateKey(now);
-            const realCurrentMonth = now.getMonth();
-            const realCurrentYear = now.getFullYear();
+            const currentMonthIdx = now.getMonth();
+            const currentYearNow = now.getFullYear();
 
-            const yearsWithData = new Set();
-            Object.entries(allData).forEach(([key, rec]) => {
-                if (!rec) return;
-                const active = (rec.hours && Object.values(rec.hours).some(v => v && v.trim() !== "")) ||
-                               (rec.note && rec.note.trim() !== "") ||
-                               Boolean(rec.color) ||
-                               (rec.habits && (rec.habits.water > 0 || rec.habits.book > 0 || rec.habits.study > 0 || rec.habits.walk > 0 || rec.habits.sport));
-                if (active) {
-                    yearsWithData.add(Number(key.split('-')[0]));
-                }
-            });
+            document.getElementById('yearOverviewHeading').textContent = t('yearOverviewHeading', year);
 
+            // Yıl Şeridi (Seçili yılın -5 ile +5 arası)
             const strip = document.getElementById('yearSelectorStrip');
-            strip.innerHTML = '';
-            const startStripYear = Math.min(realCurrentYear - 10, currentYear - 7);
-            const endStripYear = Math.max(realCurrentYear + 15, currentYear + 10);
-
-            for (let y = startStripYear; y <= endStripYear; y++) {
-                const isSelected = y === currentYear;
-                const isRealYear = y === realCurrentYear;
-                const hasData = yearsWithData.has(y);
-
-                const yBtn = document.createElement('button');
-                yBtn.type = 'button';
-                yBtn.dataset.year = y;
-                yBtn.onclick = () => {
-                    currentYear = y;
-                    renderYearOverview();
-                };
-                yBtn.className = `relative px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0 flex items-center gap-1.5 ${
-                    isSelected
-                        ? 'bg-skin-500 text-white shadow-xs'
-                        : isRealYear
-                            ? 'bg-skin-200 dark:bg-skin-800 text-skin-900 dark:text-skin-50 border border-skin-400 dark:border-skin-600'
-                            : 'bg-skin-100/80 dark:bg-[#2C241F] text-skin-700 dark:text-skin-300 hover:bg-skin-200 dark:hover:bg-skin-800'
-                }`;
-                yBtn.innerHTML = `
-                    <span>${y}</span>
-                    ${hasData ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-skin-500'}"></span>` : ''}
+            let stripHtml = '';
+            for (let y = year - 5; y <= year + 5; y++) {
+                const isSelected = y === year;
+                const isCurrent = y === currentYearNow;
+                const hasData = yearHasAnyData(y);
+                stripHtml += `
+                    <button type="button" onclick="selectYearInOverview(${y})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 flex items-center gap-1.5 ${
+                        isSelected
+                            ? 'bg-skin-500 text-white shadow-xs'
+                            : (isCurrent
+                                ? 'bg-skin-200 dark:bg-[#332923] text-skin-900 dark:text-skin-100 border border-skin-400 dark:border-skin-700'
+                                : 'bg-skin-100 dark:bg-[#2C241F] text-skin-700 dark:text-skin-300 hover:bg-skin-200 dark:hover:bg-skin-800')
+                    }">
+                        <span>${y}</span>
+                        ${hasData ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-skin-500'}"></span>` : ''}
+                    </button>
                 `;
-                strip.appendChild(yBtn);
             }
+            strip.innerHTML = stripHtml;
 
-            requestAnimationFrame(() => {
-                const activeChip = strip.querySelector(`[data-year="${currentYear}"]`);
-                if (activeChip) {
-                    activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                }
-            });
-
+            // 2000 - 2050 Geniş Yıl Izgarası
             const decadeGrid = document.getElementById('decadeYearsGrid');
-            decadeGrid.innerHTML = '';
+            let decadeHtml = '';
             for (let y = 2000; y <= 2050; y++) {
-                const isSelected = y === currentYear;
-                const isRealYear = y === realCurrentYear;
-                const hasData = yearsWithData.has(y);
-
-                const dBtn = document.createElement('button');
-                dBtn.type = 'button';
-                dBtn.onclick = () => {
-                    currentYear = y;
-                    document.getElementById('decadeYearPicker').classList.add('hidden');
-                    document.getElementById('yearGridChevron').classList.remove('rotate-180');
-                    renderYearOverview();
-                };
-                dBtn.className = `py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 ${
-                    isSelected
-                        ? 'bg-skin-500 text-white'
-                        : isRealYear
-                            ? 'bg-skin-200 dark:bg-skin-800 text-skin-900 dark:text-skin-100 border border-skin-400'
-                            : 'bg-skin-50 dark:bg-[#221C18] text-skin-800 dark:text-skin-300 hover:bg-skin-200 dark:hover:bg-skin-800'
-                }`;
-                dBtn.innerHTML = `<span>${y}</span>${hasData ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-skin-500'}"></span>` : ''}`;
-                decadeGrid.appendChild(dBtn);
+                const isSelected = y === year;
+                decadeHtml += `
+                    <button type="button" onclick="selectYearInOverview(${y}); toggleDecadeGrid(false);" class="py-1.5 rounded-lg text-xs font-bold transition ${
+                        isSelected
+                            ? 'bg-skin-500 text-white'
+                            : 'bg-skin-50 dark:bg-[#221C18] text-skin-800 dark:text-skin-200 hover:bg-skin-200 dark:hover:bg-skin-800'
+                    }">${y}</button>
+                `;
             }
+            decadeGrid.innerHTML = decadeHtml;
 
-            const yearGrid = document.getElementById('yearMonthsGrid');
-            yearGrid.innerHTML = '';
+            // 12 Ay Mini Kartları
+            const monthsGrid = document.getElementById('yearMonthsGrid');
+            let monthsHtml = '';
 
             for (let m = 0; m < 12; m++) {
-                const isRealCurrentMonth = (currentYear === realCurrentYear && m === realCurrentMonth);
-                const isSelectedMonth = (m === currentMonth);
+                const mName = I18N[currentLang].months[m];
+                const isThisMonth = year === currentYearNow && m === currentMonthIdx;
+                const firstDay = new Date(year, m, 1);
+                let startDay = firstDay.getDay() - 1;
+                if (startDay < 0) startDay = 6;
+                const daysCount = new Date(year, m + 1, 0).getDate();
 
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.addEventListener('click', () => {
-                    currentMonth = m;
-                    switchView('month', true);
-                });
+                let miniDaysHtml = I18N[currentLang].weekdaysTiny.map(w => `<span class="text-[10px] font-bold text-skin-500 dark:text-skin-500">${w}</span>`).join('');
 
-                card.className = `group rounded-2xl p-3 text-left transition-all duration-200 border flex flex-col justify-between active:scale-95 ${
-                    isRealCurrentMonth
-                        ? 'bg-skin-200/80 dark:bg-skin-800/50 border-skin-500 ring-1 ring-skin-500/40 shadow-xs'
-                        : isSelectedMonth
-                            ? 'bg-[#FFFDF9] dark:bg-[#2C241F] border-skin-400 dark:border-skin-700'
-                            : 'bg-[#FFFDF9] dark:bg-[#2A221D] border-skin-300/70 dark:border-skin-800/80 hover:border-skin-500 hover:bg-skin-100/70 dark:hover:bg-[#322923]'
-                }`;
-
-                const firstDay = new Date(currentYear, m, 1);
-                const daysInM = new Date(currentYear, m + 1, 0).getDate();
-                let startIdx = firstDay.getDay() - 1;
-                if (startIdx < 0) startIdx = 6;
-
-                let miniDaysHtml = '';
-                let monthHasActivity = false;
-
-                t('daysMini').forEach(dChar => {
-                    miniDaysHtml += `<span class="text-[9px] font-semibold text-skin-500 dark:text-skin-500 text-center">${dChar}</span>`;
-                });
-
-                for (let b = 0; b < startIdx; b++) {
+                for (let empty = 0; empty < startDay; empty++) {
                     miniDaysHtml += `<span></span>`;
                 }
 
-                for (let d = 1; d <= daysInM; d++) {
-                    const dKey = `${currentYear}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                    const isDayToday = dKey === todayKey;
-                    const rec = allData[dKey];
-                    const dayColorKey = rec && rec.color && DAY_COLORS[rec.color] ? rec.color : null;
-                    const hasActivity = rec && (
-                        (rec.hours && Object.values(rec.hours).some(v => v && v.trim() !== "")) ||
-                        (rec.note && rec.note.trim() !== "") ||
-                        Boolean(dayColorKey) ||
-                        (rec.habits && (rec.habits.water > 0 || rec.habits.book > 0 || rec.habits.study > 0 || rec.habits.walk > 0 || rec.habits.sport))
-                    );
-                    if (hasActivity) monthHasActivity = true;
+                for (let d = 1; d <= daysCount; d++) {
+                    const key = formatDateKey(new Date(year, m, d));
+                    const isToday = key === todayKey;
+                    const act = hasAnyActivity(key);
+                    const colorStyle = act.color ? DAY_COLOR_STYLES[act.color] : null;
+                    const hasDot = act.hasSchedule || act.hasNote || act.hasHabit;
 
-                    let miniDayClass = 'text-skin-700 dark:text-skin-400';
-                    if (dayColorKey) {
-                        miniDayClass = `${DAY_COLORS[dayColorKey].yearDay} ${isDayToday ? 'ring-1 ring-skin-900 dark:ring-white' : ''}`;
-                    } else if (isDayToday) {
-                        miniDayClass = 'bg-skin-500 text-white font-bold';
-                    } else if (hasActivity) {
-                        miniDayClass = 'font-bold text-skin-900 dark:text-skin-100 bg-skin-300/60 dark:bg-skin-700/60';
+                    let dayClass = 'text-[10px] w-5 h-5 mx-auto rounded-full flex items-center justify-center ';
+                    if (colorStyle) {
+                        dayClass += colorStyle.yearCell;
+                    } else if (isToday) {
+                        dayClass += 'bg-skin-500 text-white font-bold';
+                    } else if (hasDot) {
+                        dayClass += 'bg-skin-200 dark:bg-skin-800 text-skin-900 dark:text-skin-100 font-bold';
+                    } else {
+                        dayClass += 'text-skin-700 dark:text-skin-300';
                     }
 
-                    miniDaysHtml += `
-                        <span class="relative text-[10px] leading-4 text-center rounded-full ${miniDayClass}">
-                            ${d}
-                        </span>
-                    `;
+                    miniDaysHtml += `<span class="${dayClass}">${d}</span>`;
                 }
 
-                card.innerHTML = `
-                    <div class="pointer-events-none flex items-center justify-between mb-2">
-                        <span class="text-sm font-bold ${isRealCurrentMonth ? 'text-skin-800 dark:text-skin-100' : 'text-skin-900 dark:text-skin-100'} group-hover:text-skin-600 transition">
-                            ${t('months')[m]}
-                        </span>
-                        <div class="flex items-center gap-1">
-                            ${monthHasActivity && !isRealCurrentMonth ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>` : ''}
-                            ${isRealCurrentMonth ? `<span class="w-2 h-2 rounded-full bg-skin-500"></span>` : ''}
+                monthsHtml += `
+                    <button type="button" onclick="openMonthFromYear(${year}, ${m})" class="text-left p-3.5 rounded-2xl border transition-all active:scale-95 flex flex-col ${
+                        isThisMonth
+                            ? 'bg-skin-200/70 dark:bg-[#302620] border-skin-500 shadow-xs'
+                            : 'bg-skin-100/70 dark:bg-[#2A221D] border-skin-300/80 dark:border-skin-800 hover:border-skin-500 hover:bg-skin-200/60 dark:hover:bg-[#322923]'
+                    }">
+                        <div class="flex items-center justify-between mb-2 pointer-events-none">
+                            <span class="text-sm font-bold text-skin-900 dark:text-skin-50">${mName}</span>
+                            ${isThisMonth ? '<span class="w-2 h-2 rounded-full bg-skin-500"></span>' : ''}
                         </div>
-                    </div>
-                    <div class="pointer-events-none grid grid-cols-7 gap-y-0.5 gap-x-0.5 w-full">
-                        ${miniDaysHtml}
-                    </div>
+                        <div class="grid grid-cols-7 gap-y-1 text-center pointer-events-none">
+                            ${miniDaysHtml}
+                        </div>
+                    </button>
                 `;
+            }
 
-                yearGrid.appendChild(card);
+            monthsGrid.innerHTML = monthsHtml;
+        }
+
+        function selectYearInOverview(year) {
+            currentDate = new Date(year, currentDate.getMonth(), 1);
+            renderActiveView();
+        }
+
+        function toggleDecadeGrid(forceState) {
+            const picker = document.getElementById('decadeYearPicker');
+            const chevron = document.getElementById('yearGridChevron');
+            isDecadeGridOpen = typeof forceState === 'boolean' ? forceState : !isDecadeGridOpen;
+            if (isDecadeGridOpen) {
+                picker.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                picker.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
             }
         }
 
-        // Gün Detay Modalını Aç
-        function openDayModal(dateKey) {
-            selectedDateKey = dateKey;
-            const dateObj = parseDateKey(dateKey);
-            const dayName = t('daysFull')[dateObj.getDay()];
-            const monthName = t('months')[dateObj.getMonth()];
-            document.getElementById('modalDateTitle').textContent = t('formatModalDate')(dateObj.getDate(), monthName, dateObj.getFullYear(), dayName);
+        function openMonthFromYear(year, monthIndex) {
+            currentDate = new Date(year, monthIndex, 1);
+            switchViewMode('month');
+        }
 
-            setNoteExpanded(false);
+        // GÜN DETAY PENCERESİ (MODAL)
+        function openDayModal(key) {
+            selectedDateKey = key;
+            const dateObj = parseDateKey(key);
+            const rec = getDayRecord(key);
 
-            const record = getDayRecord(dateKey);
-            renderDayColorPicker(record.color || null);
-            renderHourlyList(record);
-            renderNoteArea(record);
-            renderHabits(record);
+            const dayIndex = (dateObj.getDay() + 6) % 7;
+            const dayName = I18N[currentLang].weekdaysFull[dayIndex];
+            const monthName = I18N[currentLang].months[dateObj.getMonth()];
+            document.getElementById('modalDateTitle').textContent = t('formatModalDate', dateObj.getDate(), monthName, dateObj.getFullYear(), dayName);
+
+            updateDayColorButtons(rec.color);
+            renderHourlyList(rec);
+            renderNoteArea(rec);
+            renderHabitsArea(rec);
 
             const modal = document.getElementById('dayModal');
             modal.classList.remove('hidden');
@@ -1374,123 +1039,37 @@
         }
 
         function closeDayModal() {
+            setNoteExpanded(false);
             const modal = document.getElementById('dayModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            setNoteExpanded(false);
+            renderActiveView();
         }
 
-        // Not Alanını 2/3 Oranında Büyütme / Normal Hale Getirme
-        function setNoteExpanded(expand) {
-            isNoteExpanded = expand;
-            const leftPanel = document.getElementById('leftSchedulePanel');
-            const rightPanel = document.getElementById('rightSidePanel');
-            const noteCard = document.getElementById('noteCard');
-            const habitsSection = document.getElementById('habitsSection');
-            const toggleBtn = document.getElementById('toggleNoteExpandBtn');
-            const expandHint = document.getElementById('noteExpandHint');
-            const collapseHeaderBtn = document.getElementById('collapseNoteHeaderBtn');
-            const noteFooterMeta = document.getElementById('noteFooterMeta');
-
-            if (expand) {
-                leftPanel.className = "panel-transition w-full md:w-1/3 flex flex-col bg-skin-100/70 dark:bg-[#28211C] rounded-2xl border border-skin-300/80 dark:border-skin-800 overflow-hidden shrink-0 md:shrink min-h-[220px] md:min-h-0 opacity-85";
-                rightPanel.className = "panel-transition w-full md:w-2/3 flex flex-col gap-3 overflow-visible md:overflow-hidden shrink-0 md:shrink";
-                noteCard.className = "panel-transition bg-[#FFFDF9] dark:bg-[#2B241F] rounded-2xl border-2 border-skin-500 shadow-lg flex flex-col overflow-hidden flex-1 min-h-[340px]";
-                habitsSection.classList.add('hidden');
-                toggleBtn.textContent = t('collapseBtn');
-                expandHint.classList.add('hidden');
-                collapseHeaderBtn.classList.remove('hidden');
-                collapseHeaderBtn.classList.add('flex');
-                noteFooterMeta.classList.remove('hidden');
-            } else {
-                leftPanel.className = "panel-transition w-full md:w-1/2 flex flex-col bg-skin-100/70 dark:bg-[#28211C] rounded-2xl border border-skin-300/80 dark:border-skin-800 overflow-hidden shrink-0 md:shrink min-h-[340px] md:min-h-0";
-                rightPanel.className = "panel-transition w-full md:w-1/2 flex flex-col gap-4 overflow-visible md:overflow-hidden shrink-0 md:shrink";
-                noteCard.className = "panel-transition bg-[#FFFDF9] dark:bg-[#2B241F] rounded-2xl border-2 border-skin-300 dark:border-skin-700 shadow-xs flex flex-col overflow-hidden cursor-pointer hover:border-skin-500 dark:hover:border-skin-500 h-44 md:h-48 shrink-0";
-                habitsSection.classList.remove('hidden');
-                toggleBtn.textContent = t('expandBtn');
-                expandHint.classList.remove('hidden');
-                collapseHeaderBtn.classList.add('hidden');
-                collapseHeaderBtn.classList.remove('flex');
-                noteFooterMeta.classList.add('hidden');
-            }
+        function navigateModalDay(offset) {
+            if (!selectedDateKey) return;
+            const d = parseDateKey(selectedDateKey);
+            d.setDate(d.getDate() + offset);
+            currentDate = new Date(d.getFullYear(), d.getMonth(), 1);
+            openDayModal(formatDateKey(d));
         }
 
-        // Sol Panel: Saatlik Plan Satırlarını Çiz
-        function renderHourlyList(record) {
-            const list = document.getElementById('hourlyList');
-            list.innerHTML = '';
-
-            HOURS.forEach(hour => {
-                const val = record.hours[hour] || "";
-                const row = document.createElement('div');
-                row.className = 'flex items-center gap-2 py-2 px-1.5 group';
-
-                row.innerHTML = `
-                    <span class="w-12 text-xs font-bold text-skin-700 dark:text-skin-400 shrink-0">${hour}</span>
-                    <input
-                        type="text"
-                        value="${escapeHtml(val)}"
-                        placeholder="${escapeHtml(t('hourPlaceholder'))}"
-                        data-hour="${hour}"
-                        class="hour-input flex-1 bg-transparent text-skin-900 dark:text-skin-100 placeholder:text-skin-400/70 dark:placeholder:text-skin-600 focus:bg-skin-50 dark:focus:bg-[#211B17] px-2.5 py-1.5 rounded-xl border border-transparent focus:border-skin-400 focus:outline-none transition"
-                    />
-                    <div class="hour-actions flex items-center gap-1 ${val.trim() ? 'opacity-100' : 'opacity-0 pointer-events-none'} transition-opacity">
-                        <button type="button" title="Apple Takvim (.ics)" onclick="exportSingleHourICS('${hour}')" class="px-2 py-1.5 rounded-lg bg-skin-800 text-white text-[11px] font-semibold hover:bg-skin-900 transition">
-                            Apple
-                        </button>
-                        <button type="button" title="Google Takvim" onclick="exportSingleHourGoogle('${hour}')" class="px-2 py-1.5 rounded-lg bg-skin-200 dark:bg-skin-800 text-skin-800 dark:text-skin-200 text-[11px] font-semibold hover:bg-skin-300 transition">
-                            Google
-                        </button>
-                    </div>
-                `;
-
-                const input = row.querySelector('.hour-input');
-                const actions = row.querySelector('.hour-actions');
-
-                input.addEventListener('input', (e) => {
-                    const text = e.target.value;
-                    const rec = getDayRecord(selectedDateKey);
-                    rec.hours[hour] = text;
-                    saveDayRecord(selectedDateKey, rec);
-
-                    if (text.trim()) {
-                        actions.classList.remove('opacity-0', 'pointer-events-none');
-                        actions.classList.add('opacity-100');
-                    } else {
-                        actions.classList.add('opacity-0', 'pointer-events-none');
-                        actions.classList.remove('opacity-100');
-                    }
-                });
-
-                list.appendChild(row);
-            });
+        function setDayColor(color) {
+            if (!selectedDateKey) return;
+            const rec = getDayRecord(selectedDateKey);
+            rec.color = (rec.color === color) ? null : color;
+            saveData();
+            updateDayColorButtons(rec.color);
+            renderActiveView();
         }
 
-        // Sağ Üst Panel: Not Alanını Doldur
-        function renderNoteArea(record) {
-            const textarea = document.getElementById('dailyNoteTextarea');
-            textarea.value = record.note || "";
-            updateNoteCharCount(textarea.value);
-        }
-
-        function updateNoteCharCount(text) {
-            document.getElementById('noteCharCount').textContent = t('charCount').replace('{n}', text.length);
-        }
-
-        // Gün Rengi Seçimi ve Güncelleme
-        function setDayColor(colorKey) {
-            const record = getDayRecord(selectedDateKey);
-            record.color = (record.color === colorKey) ? null : colorKey;
-            saveDayRecord(selectedDateKey, record);
-            renderDayColorPicker(record.color);
-        }
-
-        function renderDayColorPicker(activeColor) {
+        function updateDayColorButtons(activeColor) {
             document.querySelectorAll('.day-color-btn').forEach(btn => {
-                if (btn.dataset.dayColor === activeColor) {
-                    btn.classList.add('ring-2', 'ring-skin-900', 'dark:ring-white', 'scale-110');
+                const isSelected = btn.dataset.dayColor === activeColor;
+                if (isSelected) {
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-skin-900', 'dark:ring-white', 'scale-110');
                 } else {
-                    btn.classList.remove('ring-2', 'ring-skin-900', 'dark:ring-white', 'scale-110');
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-skin-900', 'dark:ring-white', 'scale-110');
                 }
             });
             const clearBtn = document.getElementById('clearDayColorBtn');
@@ -1503,717 +1082,407 @@
             }
         }
 
-        // Sağ Alt Panel: Su, Kitap, Ders Çalışma, Yürüyüş, Spor
-        function renderHabits(record) {
-            const h = record.habits;
+        // Saatlik Plan Çizimi
+        function renderHourlyList(rec) {
+            const list = document.getElementById('hourlyList');
+            list.innerHTML = HOURS.map(hour => {
+                const val = rec.schedule[hour] || '';
+                return `
+                    <div class="flex items-center gap-2.5 py-2 px-1.5 rounded-xl hover:bg-skin-200/50 dark:hover:bg-[#312822] transition">
+                        <span class="text-xs font-bold text-skin-700 dark:text-skin-400 w-12 shrink-0">${hour}</span>
+                        <input type="text" value="${escapeAttr(val)}" placeholder="${escapeAttr(t('hourPlaceholder'))}"
+                            onchange="updateHourPlan('${hour}', this.value)"
+                            oninput="updateHourPlan('${hour}', this.value)"
+                            class="hour-input flex-1 bg-transparent border-b border-transparent focus:border-skin-500 focus:outline-none text-skin-900 dark:text-skin-100 placeholder:text-skin-400 dark:placeholder:text-skin-600 py-1 px-1" />
+                    </div>
+                `;
+            }).join('');
+        }
 
-            const waterVal = Number(h.water || 0);
-            document.getElementById('waterVal').textContent = waterVal.toFixed(2);
-            document.getElementById('waterBar').style.width = `${Math.min(100, (waterVal / TARGETS.water) * 100)}%`;
+        function updateHourPlan(hour, value) {
+            if (!selectedDateKey) return;
+            const rec = getDayRecord(selectedDateKey);
+            rec.schedule[hour] = value;
+            saveData();
+        }
 
-            const bookVal = Number(h.book || 0);
-            document.getElementById('bookVal').textContent = bookVal;
-            document.getElementById('bookBar').style.width = `${Math.min(100, (bookVal / TARGETS.book) * 100)}%`;
+        // Not Alanı ve 2/3 Genişleme Kontrolü
+        function renderNoteArea(rec) {
+            const textarea = document.getElementById('dailyNoteTextarea');
+            textarea.value = rec.note || '';
+            updateNoteCharCount();
+        }
 
-            const studyVal = Number(h.study || 0);
-            document.getElementById('studyVal').textContent = studyVal;
-            document.getElementById('studyBar').style.width = `${Math.min(100, (studyVal / TARGETS.study) * 100)}%`;
+        function updateNoteCharCount() {
+            const len = document.getElementById('dailyNoteTextarea').value.length;
+            document.getElementById('noteCharCount').textContent = t('charCount', len);
+        }
 
-            const walkVal = Number(h.walk || 0);
-            document.getElementById('walkVal').textContent = walkVal;
-            document.getElementById('walkBar').style.width = `${Math.min(100, (walkVal / TARGETS.walk) * 100)}%`;
+        function setNoteExpanded(expand) {
+            isNoteExpanded = expand;
+            const leftPanel = document.getElementById('leftSchedulePanel');
+            const rightPanel = document.getElementById('rightSidePanel');
+            const noteCard = document.getElementById('noteCard');
+            const habitsSection = document.getElementById('habitsSection');
+            const collapseHeaderBtn = document.getElementById('collapseNoteHeaderBtn');
+            const toggleBtn = document.getElementById('toggleNoteExpandBtn');
+            const hint = document.getElementById('noteExpandHint');
+            const footerMeta = document.getElementById('noteFooterMeta');
+
+            if (expand) {
+                leftPanel.classList.remove('md:w-1/2');
+                leftPanel.classList.add('md:w-1/3');
+                rightPanel.classList.remove('md:w-1/2');
+                rightPanel.classList.add('md:w-2/3');
+
+                noteCard.classList.remove('h-44', 'md:h-48', 'shrink-0');
+                noteCard.classList.add('min-h-[55dvh]', 'md:h-full', 'flex-1');
+                habitsSection.classList.add('hidden');
+
+                collapseHeaderBtn.classList.remove('hidden');
+                collapseHeaderBtn.classList.add('flex');
+                toggleBtn.textContent = t('noteShrinkBtn');
+                hint.classList.add('hidden');
+                footerMeta.classList.remove('hidden');
+            } else {
+                leftPanel.classList.remove('md:w-1/3');
+                leftPanel.classList.add('md:w-1/2');
+                rightPanel.classList.remove('md:w-2/3');
+                rightPanel.classList.add('md:w-1/2');
+
+                noteCard.classList.remove('min-h-[55dvh]', 'md:h-full', 'flex-1');
+                noteCard.classList.add('h-44', 'md:h-48', 'shrink-0');
+                habitsSection.classList.remove('hidden');
+
+                collapseHeaderBtn.classList.add('hidden');
+                collapseHeaderBtn.classList.remove('flex');
+                toggleBtn.textContent = t('noteExpandBtn');
+                hint.classList.remove('hidden');
+                footerMeta.classList.add('hidden');
+            }
+        }
+
+        // Günlük Rutin & Hedef Takipçileri
+        function renderHabitsArea(rec) {
+            const h = rec.habits;
+            document.getElementById('waterVal').textContent = Number(h.water || 0).toFixed(2);
+            document.getElementById('bookVal').textContent = h.book || 0;
+            document.getElementById('studyVal').textContent = h.study || 0;
+            document.getElementById('walkVal').textContent = h.walk || 0;
+
+            document.getElementById('waterBar').style.width = `${Math.min(100, ((h.water || 0) / HABIT_TARGETS.water) * 100)}%`;
+            document.getElementById('bookBar').style.width = `${Math.min(100, ((h.book || 0) / HABIT_TARGETS.book) * 100)}%`;
+            document.getElementById('studyBar').style.width = `${Math.min(100, ((h.study || 0) / HABIT_TARGETS.study) * 100)}%`;
+            document.getElementById('walkBar').style.width = `${Math.min(100, ((h.walk || 0) / HABIT_TARGETS.walk) * 100)}%`;
 
             const sportBtn = document.getElementById('sportToggleBtn');
             const sportIcon = document.getElementById('sportBtnIcon');
             const sportText = document.getElementById('sportBtnText');
+
             if (h.sport) {
-                sportBtn.className = "px-4 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-rose-600 text-white border-rose-600 shadow-xs";
-                sportIcon.textContent = "✓";
+                sportBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-rose-600 text-white border-rose-600 shadow-xs';
+                sportIcon.textContent = '✓';
                 sportText.textContent = t('sportDone');
             } else {
-                sportBtn.className = "px-4 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-skin-100 dark:bg-skin-800 text-skin-800 dark:text-skin-200 border-skin-300 dark:border-skin-700 hover:bg-skin-200";
-                sportIcon.textContent = "○";
+                sportBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-skin-100 dark:bg-skin-800 text-skin-800 dark:text-skin-200 border-skin-300 dark:border-skin-700';
+                sportIcon.textContent = '○';
                 sportText.textContent = t('sportNotDone');
             }
 
-            let completedCount = 0;
-            if (waterVal >= TARGETS.water) completedCount++;
-            if (bookVal >= TARGETS.book) completedCount++;
-            if (studyVal >= TARGETS.study) completedCount++;
-            if (walkVal >= TARGETS.walk) completedCount++;
-            if (h.sport) completedCount++;
-            document.getElementById('habitSummaryBadge').textContent = t('habitsCompleted').replace('{done}', completedCount);
+            let doneCount = 0;
+            if ((h.water || 0) >= HABIT_TARGETS.water) doneCount++;
+            if ((h.book || 0) >= HABIT_TARGETS.book) doneCount++;
+            if ((h.study || 0) >= HABIT_TARGETS.study) doneCount++;
+            if ((h.walk || 0) >= HABIT_TARGETS.walk) doneCount++;
+            if (h.sport) doneCount++;
+
+            document.getElementById('habitSummaryBadge').textContent = t('habitSummary', doneCount, 5);
         }
 
         function adjustHabit(type, delta) {
-            const record = getDayRecord(selectedDateKey);
-            let current = Number(record.habits[type] || 0);
-            let next = Math.max(0, Number((current + delta).toFixed(2)));
-            record.habits[type] = next;
-            saveDayRecord(selectedDateKey, record);
-            renderHabits(record);
+            if (!selectedDateKey) return;
+            const rec = getDayRecord(selectedDateKey);
+            const current = Number(rec.habits[type] || 0);
+            const next = Math.max(0, Number((current + delta).toFixed(2)));
+            rec.habits[type] = next;
+            saveData();
+            renderHabitsArea(rec);
         }
 
         function toggleSport() {
-            const record = getDayRecord(selectedDateKey);
-            record.habits.sport = !record.habits.sport;
-            saveDayRecord(selectedDateKey, record);
-            renderHabits(record);
+            if (!selectedDateKey) return;
+            const rec = getDayRecord(selectedDateKey);
+            rec.habits.sport = !rec.habits.sport;
+            saveData();
+            renderHabitsArea(rec);
         }
 
-        // Apple Takvim (.ics) Aktarımı (iOS Safari'de doğrudan Takvim uygulamasını açar)
-        function exportSingleHourICS(hour) {
-            const record = getDayRecord(selectedDateKey);
-            const title = record.hours[hour] || "Plan";
-            const [y, m, d] = selectedDateKey.split('-');
-            const [hh, mm] = hour.split(':');
-            const startStr = `${y}${m}${d}T${hh}${mm}00`;
-            const endHour = String(Math.min(23, Number(hh) + 1)).padStart(2, '0');
-            const endStr = `${y}${m}${d}T${endHour}${mm}00`;
-
-            const icsContent = [
-                "BEGIN:VCALENDAR",
-                "VERSION:2.0",
-                "PRODID:-//Calendar App//EN",
-                "BEGIN:VEVENT",
-                `DTSTART:${startStr}`,
-                `DTEND:${endStr}`,
-                `SUMMARY:${title}`,
-                "END:VEVENT",
-                "END:VCALENDAR"
-            ].join("\r\n");
-
-            if (isIOSDevice()) {
-                const dataUri = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsContent);
-                window.location.href = dataUri;
-                return;
-            }
-
-            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${selectedDateKey}-${hh}.ics`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        // Google Takvim Aktarımı
-        function exportSingleHourGoogle(hour) {
-            const record = getDayRecord(selectedDateKey);
-            const title = encodeURIComponent(record.hours[hour] || "Plan");
-            const [y, m, d] = selectedDateKey.split('-');
-            const [hh, mm] = hour.split(':');
-            const startStr = `${y}${m}${d}T${hh}${mm}00`;
-            const endHour = String(Math.min(23, Number(hh) + 1)).padStart(2, '0');
-            const endStr = `${y}${m}${d}T${endHour}${mm}00`;
-
-            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startStr}/${endStr}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
+        // Yardımcı Kaçış Fonksiyonları
         function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
         }
 
-        // Olay Dinleyicileri
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
-        });
-
-        // Sol üst tarih/ay başlığına dokununca Yıllık <-> Aylık görünüm geçişi
-        document.getElementById('headerDateTrigger').addEventListener('click', () => {
-            if (currentView === 'month') {
-                switchView('year', true);
-            } else {
-                switchView('month', true);
-            }
-        });
-
-        // Önceki / Sonraki Dönem
-        document.getElementById('prevPeriodBtn').addEventListener('click', () => {
-            if (currentView === 'month') {
-                currentMonth--;
-                if (currentMonth < 0) {
-                    currentMonth = 11;
-                    currentYear--;
-                }
-                renderCalendar();
-            } else {
-                currentYear--;
-                renderYearOverview();
-            }
-        });
-
-        document.getElementById('nextPeriodBtn').addEventListener('click', () => {
-            if (currentView === 'month') {
-                currentMonth++;
-                if (currentMonth > 11) {
-                    currentMonth = 0;
-                    currentYear++;
-                }
-                renderCalendar();
-            } else {
-                currentYear++;
-                renderYearOverview();
-            }
-        });
-
-        // Bugün & Mevcut Aya Dön Butonları
-        function returnToRealCurrentMonth() {
-            const now = new Date();
-            currentYear = now.getFullYear();
-            currentMonth = now.getMonth();
-            if (currentView !== 'month') {
-                switchView('month', true);
-            } else {
-                renderCalendar();
-            }
+        function escapeAttr(str) {
+            return String(str).replace(/"/g, '&quot;');
         }
 
-        document.getElementById('todayBtn').addEventListener('click', returnToRealCurrentMonth);
-        document.getElementById('backToCurrentMonthBtn').addEventListener('click', returnToRealCurrentMonth);
-
-        // Yıllık görünümde geçmiş/gelecek yıl kontrolleri
-        document.getElementById('yearStripPrevBtn').addEventListener('click', () => {
-            currentYear--;
-            renderYearOverview();
-        });
-
-        document.getElementById('yearStripNextBtn').addEventListener('click', () => {
-            currentYear++;
-            renderYearOverview();
-        });
-
-        document.getElementById('jumpCurrentYearBtn').addEventListener('click', () => {
-            currentYear = new Date().getFullYear();
-            renderYearOverview();
-        });
-
-        function toggleDecadePicker() {
-            const picker = document.getElementById('decadeYearPicker');
-            const chevron = document.getElementById('yearGridChevron');
-            picker.classList.toggle('hidden');
-            chevron.classList.toggle('rotate-180');
-        }
-
-        document.getElementById('yearGridToggleBtn').addEventListener('click', toggleDecadePicker);
-        document.getElementById('openDecadeGridBtn').addEventListener('click', toggleDecadePicker);
-        document.getElementById('closeDecadeGridBtn').addEventListener('click', () => {
-            document.getElementById('decadeYearPicker').classList.add('hidden');
-            document.getElementById('yearGridChevron').classList.remove('rotate-180');
-        });
-
-        // Not kutusuna veya textarea'ya dokununca 2/3 oranında büyüt
-        const noteCardEl = document.getElementById('noteCard');
-        const noteTextareaEl = document.getElementById('dailyNoteTextarea');
-
-        function expandNoteOnTap(e) {
-            if (e && e.target && e.target.id === 'toggleNoteExpandBtn') return;
-            if (!isNoteExpanded) {
-                setNoteExpanded(true);
-                setTimeout(() => noteTextareaEl.focus(), 60);
-            }
-        }
-
-        noteCardEl.addEventListener('click', expandNoteOnTap);
-        noteTextareaEl.addEventListener('focus', () => {
-            if (!isNoteExpanded) {
-                setNoteExpanded(true);
-            }
-        });
-
-        document.getElementById('toggleNoteExpandBtn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            setNoteExpanded(!isNoteExpanded);
-            if (isNoteExpanded) setTimeout(() => noteTextareaEl.focus(), 60);
-        });
-
-        document.getElementById('collapseNoteHeaderBtn').addEventListener('click', () => {
-            setNoteExpanded(false);
-        });
-
-        noteTextareaEl.addEventListener('input', (e) => {
-            const val = e.target.value;
-            updateNoteCharCount(val);
-            const record = getDayRecord(selectedDateKey);
-            record.note = val;
-            saveDayRecord(selectedDateKey, record);
-        });
-
-        // Modal Gün Geçişleri ve Kapatma
-        document.getElementById('prevDayModalBtn').addEventListener('click', () => {
-            const d = parseDateKey(selectedDateKey);
-            d.setDate(d.getDate() - 1);
-            openDayModal(formatDateKey(d));
-        });
-
-        document.getElementById('nextDayModalBtn').addEventListener('click', () => {
-            const d = parseDateKey(selectedDateKey);
-            d.setDate(d.getDate() + 1);
-            openDayModal(formatDateKey(d));
-        });
-
-        document.getElementById('closeModalBtn').addEventListener('click', closeDayModal);
-        document.getElementById('dayModal').addEventListener('click', (e) => {
-            if (e.target.id === 'dayModal') closeDayModal();
-        });
-
-        // iOS Safari & Apple Dosyalar Önizleme Ortamında Dokunma (Tap) Garantisi
-        document.addEventListener('touchstart', () => {}, { passive: true });
-        document.addEventListener('touchend', (e) => {
-            const btn = e.target.closest('button, [role="button"]');
-            if (!btn || btn.disabled) return;
-            const now = Date.now();
-            if (btn._lastTouchClick && now - btn._lastTouchClick < 350) return;
-            btn._lastTouchClick = now;
-        }, { passive: true });
-
-        // Tema Değiştirme
-        document.getElementById('themeToggleBtn').addEventListener('click', () => {
-            const html = document.documentElement;
-            const themeMeta = document.getElementById('themeColorMeta');
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                localStorage.setItem('warm_planner_theme', 'light');
-                if (themeMeta) themeMeta.setAttribute('content', '#F5EBE0');
-            } else {
-                html.classList.add('dark');
-                localStorage.setItem('warm_planner_theme', 'dark');
-                if (themeMeta) themeMeta.setAttribute('content', '#1C1714');
-            }
-            updatePWAManifest();
-        });
-
-        // iOS / iPadOS & Android & Windows Uyumlu PNG İkon Üretici ve Inline Data-URI Manifest
-        let deferredInstallPrompt = null;
+        // PWA Manifest & İkon Güncelleme
         let cachedAppIcons = null;
 
-        function isIOSDevice() {
-            const ua = navigator.userAgent || '';
-            return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        }
-
-        function generateAppIconPNG(size) {
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-            const s = size / 512;
-
-            // iOS Ana Ekran ikonları şeffaf köşe yerine tam dolu kare arka plan ister (iOS kendisi yuvarlar)
-            ctx.fillStyle = '#B08968';
-            ctx.fillRect(0, 0, size, size);
-
-            const roundRect = (x, y, w, h, r) => {
+        function buildLightweightAppIcons() {
+            if (cachedAppIcons) return cachedAppIcons;
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 180;
+                canvas.height = 180;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#B08968';
+                ctx.fillRect(0, 0, 180, 180);
+                ctx.fillStyle = '#FAF6F2';
                 ctx.beginPath();
-                ctx.moveTo(x + r, y);
-                ctx.arcTo(x + w, y, x + w, y + h, r);
-                ctx.arcTo(x + w, y + h, x, y + h, r);
-                ctx.arcTo(x, y + h, x, y, r);
-                ctx.arcTo(x, y, x + w, y, r);
-                ctx.closePath();
-            };
-
-            // İç takvim yaprağı
-            ctx.fillStyle = '#FAF6F2';
-            roundRect(64 * s, 96 * s, 384 * s, 352 * s, 56 * s);
-            ctx.fill();
-
-            // Üst şerit
-            ctx.fillStyle = '#7F5539';
-            ctx.beginPath();
-            ctx.moveTo(64 * s, 152 * s);
-            ctx.arcTo(64 * s, 96 * s, 120 * s, 96 * s, 56 * s);
-            ctx.lineTo(392 * s, 96 * s);
-            ctx.arcTo(448 * s, 96 * s, 448 * s, 152 * s, 56 * s);
-            ctx.lineTo(448 * s, 200 * s);
-            ctx.lineTo(64 * s, 200 * s);
-            ctx.closePath();
-            ctx.fill();
-
-            // Takvim halkaları
-            ctx.fillStyle = '#3D2B20';
-            roundRect(148 * s, 60 * s, 28 * s, 72 * s, 14 * s);
-            ctx.fill();
-            roundRect(336 * s, 60 * s, 28 * s, 72 * s, 14 * s);
-            ctx.fill();
-
-            // Gün noktaları
-            const dots = [
-                { x: 164, y: 268, c: '#B08968' },
-                { x: 256, y: 268, c: '#D5BDAF' },
-                { x: 348, y: 268, c: '#D5BDAF' },
-                { x: 164, y: 356, c: '#D5BDAF' },
-                { x: 256, y: 356, c: '#10B981' },
-                { x: 348, y: 356, c: '#F59E0B' }
-            ];
-            dots.forEach(d => {
-                ctx.fillStyle = d.c;
-                ctx.beginPath();
-                ctx.arc(d.x * s, d.y * s, 22 * s, 0, Math.PI * 2);
+                ctx.roundRect(28, 34, 124, 118, 22);
                 ctx.fill();
-            });
-
-            return canvas.toDataURL('image/png');
+                ctx.fillStyle = '#7F5539';
+                ctx.fillRect(28, 34, 124, 34);
+                ctx.fillStyle = '#3D2B20';
+                ctx.font = 'bold 54px -apple-system, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(new Date().getDate()), 90, 112);
+                const pngUrl = canvas.toDataURL('image/png');
+                cachedAppIcons = { icon180: pngUrl };
+                return cachedAppIcons;
+            } catch (e) {
+                return null;
+            }
         }
 
         function updatePWAManifest() {
-            const runIconGeneration = () => {
-                try {
-                    if (!cachedAppIcons) {
-                        const icon180 = generateAppIconPNG(180);
-                        const icon192 = generateAppIconPNG(192);
-                        cachedAppIcons = {
-                            icon180,
-                            icon192,
-                            icon512: generateAppIconPNG(512)
-                        };
-                        document.getElementById('appFavicon').href = icon192;
-                        document.getElementById('appleTouchIcon').href = icon180;
-                        document.getElementById('appleTouchIcon152').href = icon180;
-                        document.getElementById('appleTouchIcon167').href = icon180;
-                        document.getElementById('appleStartupImage').href = icon512;
-                    }
+            const isDark = document.documentElement.classList.contains('dark');
+            const bgColor = isDark ? '#1C1714' : '#F5EBE0';
+            const themeMeta = document.getElementById('themeColorMeta');
+            if (themeMeta) themeMeta.setAttribute('content', bgColor);
 
-                    const isDark = document.documentElement.classList.contains('dark');
-                    const bgColor = isDark ? '#1C1714' : '#F5EBE0';
-
-                    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#B08968"/><rect x="64" y="96" width="384" height="352" rx="56" fill="#FAF6F2"/><path d="M64 152a56 56 0 0156-56h272a56 56 0 0156 56v48H64v-48z" fill="#7F5539"/><rect x="148" y="60" width="28" height="72" rx="14" fill="#3D2B20"/><rect x="336" y="60" width="28" height="72" rx="14" fill="#3D2B20"/><circle cx="164" cy="268" r="22" fill="#B08968"/><circle cx="256" cy="268" r="22" fill="#D5BDAF"/><circle cx="348" cy="268" r="22" fill="#D5BDAF"/><circle cx="164" cy="356" r="22" fill="#D5BDAF"/><circle cx="256" cy="356" r="22" fill="#10B981"/><circle cx="348" cy="356" r="22" fill="#F59E0B"/></svg>`;
-                    const svgDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
-                    const manifestObj = {
-                        name: t('appTitle'),
-                        short_name: t('appShortName'),
-                        description: t('modalSubtitle'),
-                        start_url: './',
-                        scope: './',
-                        display: 'standalone',
-                        display_override: ['standalone', 'minimal-ui'],
-                        orientation: 'any',
-                        background_color: bgColor,
-                        theme_color: bgColor,
-                        icons: [
-                            {
-                                src: svgDataUri,
-                                sizes: '192x192 512x512',
-                                type: 'image/svg+xml',
-                                purpose: 'any maskable'
-                            }
-                        ]
-                    };
-
-                    const manifestLink = document.getElementById('pwaManifestLink');
-                    manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-
-                    if (!cachedAppIcons) {
-                        const icon180 = generateAppIconPNG(180);
-                        cachedAppIcons = { icon180 };
-                        document.getElementById('appFavicon').href = svgDataUri;
-                        document.getElementById('appleTouchIcon').href = icon180;
-                        document.getElementById('appleTouchIcon152').href = icon180;
-                        document.getElementById('appleTouchIcon167').href = icon180;
-                        document.getElementById('appleStartupImage').href = icon180;
-                    }
-                } catch (e) {
-                    console.warn('PWA Manifest oluşturulamadı:', e);
-                }
+            const manifestObj = {
+                name: 'Calendar',
+                short_name: 'Calendar',
+                start_url: '.',
+                display: 'standalone',
+                background_color: bgColor,
+                theme_color: bgColor
             };
-
-            // iOS açılışta donmasın diye ikon üretimini arayüz çiziminden sonraya ertele
-            if ('requestIdleCallback' in window) {
-                requestIdleCallback(runIconGeneration, { timeout: 600 });
-            } else {
-                setTimeout(runIconGeneration, 120);
+            const manifestLink = document.getElementById('pwaManifestLink');
+            if (manifestLink) {
+                manifestLink.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj)));
             }
         }
 
-        function registerPWAServiceWorker() {
-            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                const swCode = `
-                    const CACHE_NAME = 'calendar-ios-pwa-v4';
-                    const APP_SHELL_URL = self.location.href;
-                    self.addEventListener('install', (e) => {
-                        e.waitUntil(
-                            caches.open(CACHE_NAME).then((cache) => cache.add(APP_SHELL_URL).catch(() => {}))
-                        );
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('activate', (e) => {
-                        e.waitUntil(self.clients.claim());
-                    });
-                    self.addEventListener('fetch', (e) => {
-                        if (e.request.method !== 'GET') return;
-                        e.respondWith(
-                            fetch(e.request).then((res) => {
-                                const copy = res.clone();
-                                caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
-                                return res;
-                            }).catch(() => caches.match(e.request).then((cached) => cached || caches.match(APP_SHELL_URL)))
-                        );
-                    });
-                `;
+        function registerOfflineServiceWorker() {
+            if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
                 try {
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    const swUrl = URL.createObjectURL(swBlob);
+                    const swCode = `
+                        const CACHE_NAME = 'calendar-pwa-v1';
+                        self.addEventListener('install', e => self.skipWaiting());
+                        self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                        self.addEventListener('fetch', e => {
+                            if (e.request.method !== 'GET') return;
+                            e.respondWith(
+                                fetch(e.request).then(res => {
+                                    const clone = res.clone();
+                                    caches.open(CACHE_NAME).then(c => c.put(e.request, clone)).catch(() => {});
+                                    return res;
+                                }).catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const blob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(blob);
                     navigator.serviceWorker.register(swUrl).catch(() => {});
                 } catch (e) {}
             }
         }
 
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-        });
-
-        function openDeviceInstallModal() {
-            const ua = navigator.userAgent || '';
-            const isIOS = isIOSDevice();
-            const isMac = !isIOS && /Mac/.test(ua);
-            const isAndroid = /Android/.test(ua);
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-            let deviceLabel = t('installDeviceDesktop');
-            let steps = t('installStepsDesktop');
-
-            if (isIOS) {
-                deviceLabel = t('installDeviceIOS');
-                steps = t('installStepsIOS');
-            } else if (isMac) {
-                deviceLabel = t('installDeviceMac');
-                steps = t('installStepsMac');
-            } else if (isAndroid) {
-                deviceLabel = t('installDeviceAndroid');
-                steps = t('installStepsAndroid');
-            }
-
-            document.getElementById('installModalDeviceBadge').textContent = deviceLabel;
-            const stepsContainer = document.getElementById('installModalSteps');
-            if (isStandalone) {
-                stepsContainer.innerHTML = `<p class="font-semibold text-emerald-700 dark:text-emerald-400">✓ ${escapeHtml(t('installAlreadyStandalone'))}</p>`;
-            } else {
-                stepsContainer.innerHTML = steps.map(s => `<p>${s}</p>`).join('');
-            }
-
-            const modal = document.getElementById('installAppModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeDeviceInstallModal() {
-            const modal = document.getElementById('installAppModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        document.getElementById('directInstallAppBtn').addEventListener('click', async () => {
-            // 1. Android / Windows Chrome & Edge doğrudan yükleme
-            if (deferredInstallPrompt) {
-                try {
-                    deferredInstallPrompt.prompt();
-                    await deferredInstallPrompt.userChoice;
-                    deferredInstallPrompt = null;
-                    return;
-                } catch (err) {}
-            }
-
-            // 2. iOS (iPhone / iPad) ise Safari "Ana Ekrana Ekle" + Apple Dosyalar seçeneğini aç
-            if (isIOSDevice()) {
-                openDeviceInstallModal();
-                return;
-            }
-
-            // 3. Diğer ortamlarda doğrudan çevrimdışı uygulama dosyasını indir
-            downloadAppDirectly();
-        });
-
-        function downloadAppDirectly() {
-            // Tailwind ve tarayıcının sonradan eklediği tüm dinamik <style> bloklarını temizle (yalnızca ilk özel <style> kalsın)
-            const cloneDoc = document.documentElement.cloneNode(true);
-            const allStyles = cloneDoc.querySelectorAll('style');
-            allStyles.forEach((styleEl, idx) => {
-                if (idx > 0) styleEl.remove();
-            });
-
-            // Dinamik üretilmiş takvim ızgaralarını temizle (açılışta JS tarafından sıfırdan çizilecek)
-            const calGrid = cloneDoc.querySelector('#calendarGrid');
-            if (calGrid) calGrid.innerHTML = '';
-            const yearGrid = cloneDoc.querySelector('#yearMonthsGrid');
-            if (yearGrid) yearGrid.innerHTML = '';
-            const yearStrip = cloneDoc.querySelector('#yearSelectorStrip');
-            if (yearStrip) yearStrip.innerHTML = '';
-            const decadeGrid = cloneDoc.querySelector('#decadeYearsGrid');
-            if (decadeGrid) decadeGrid.innerHTML = '';
-            const hourlyList = cloneDoc.querySelector('#hourlyList');
-            if (hourlyList) hourlyList.innerHTML = '';
-
-            // Açık kalmış modalları kapat
-            const installModal = cloneDoc.querySelector('#installAppModal');
-            if (installModal) {
-                installModal.classList.add('hidden');
-                installModal.classList.remove('flex');
-            }
-            const dayModal = cloneDoc.querySelector('#dayModal');
-            if (dayModal) {
-                dayModal.classList.add('hidden');
-                dayModal.classList.remove('flex');
-            }
-
-            // Gecikmeli üretilmiş büyük base64 ikonları temizle (açılışta hafif şekilde yeniden üretilecek)
-            ['appleTouchIcon', 'appleTouchIcon152', 'appleTouchIcon167', 'appleStartupImage', 'appFavicon'].forEach(id => {
-                const linkEl = cloneDoc.querySelector(`#${id}`);
-                if (linkEl) linkEl.setAttribute('href', '');
-            });
-
-            const htmlSource = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
-            const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Calendar.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
-
-        document.getElementById('closeInstallModalBtn').addEventListener('click', closeDeviceInstallModal);
-        document.getElementById('installModalOkBtn').addEventListener('click', closeDeviceInstallModal);
-        document.getElementById('installAppModal').addEventListener('click', (e) => {
-            if (e.target.id === 'installAppModal') closeDeviceInstallModal();
-        });
-
-        document.getElementById('downloadOfflineHtmlBtn').addEventListener('click', downloadAppDirectly);
-
         // Apple, Android ve Windows Kurulum Kılavuzu PDF Oluşturucu
         function openInstallationGuidePDF() {
-            const platforms = t('pdfPlatforms');
-            const docTitle = escapeHtml(t('pdfDocTitle'));
-            const docSubtitle = escapeHtml(t('pdfDocSubtitle'));
-            const saveHint = escapeHtml(t('pdfSaveHint'));
-
-            const cardsHtml = platforms.map(p => `
-                <div class="card">
-                    <h2>${escapeHtml(p.name)}</h2>
-                    <ul>
-                        ${p.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}
-                    </ul>
-                </div>
-            `).join('');
-
-            const printWindow = window.open('', '_blank', 'width=860,height=920');
-            if (!printWindow) return;
-
-            printWindow.document.write(`<!DOCTYPE html>
-<html lang="${currentLang}">
-<head>
-    <meta charset="UTF-8">
-    <title>${docTitle}</title>
-    <style>
-        @page { size: A4; margin: 18mm; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: #FAF6F2;
-            color: #3D2B20;
-            margin: 0;
-            padding: 28px;
-            line-height: 1.55;
-        }
-        .header {
-            background: #F5EBE0;
-            border: 1px solid #D5BDAF;
-            border-radius: 16px;
-            padding: 20px 24px;
-            margin-bottom: 20px;
-        }
-        .header h1 {
-            margin: 0 0 8px 0;
-            font-size: 20px;
-            color: #3D2B20;
-        }
-        .header p {
-            margin: 0;
-            font-size: 13px;
-            color: #583E2E;
-        }
-        .hint {
-            font-size: 12px;
-            font-weight: 600;
-            color: #7F5539;
-            margin-bottom: 16px;
-            padding: 10px 14px;
-            background: #EDE0D4;
-            border-radius: 10px;
-        }
-        .card {
-            background: #FFFFFF;
-            border: 1px solid #E3D5CA;
-            border-radius: 14px;
-            padding: 16px 20px;
-            margin-bottom: 14px;
-            page-break-inside: avoid;
-        }
-        .card h2 {
-            margin: 0 0 10px 0;
-            font-size: 16px;
-            color: #7F5539;
-            border-bottom: 1px solid #F5EBE0;
-            padding-bottom: 6px;
-        }
-        .card ul {
-            margin: 0;
-            padding-left: 18px;
-        }
-        .card li {
-            font-size: 13px;
-            margin-bottom: 6px;
-            color: #3D2B20;
-        }
-        @media print {
-            body { background: #FFFFFF; padding: 0; }
-            .no-print { display: none; }
-        }
-    </style>
-</head>
-<body>
-    <div class="hint no-print">${saveHint}</div>
-    <div class="header">
-        <h1>${docTitle}</h1>
-        <p>${docSubtitle}</p>
-    </div>
-    ${cardsHtml}
-    <script>
-        window.onload = function() {
-            setTimeout(function() { window.print(); }, 250);
-        };
-    <\/script>
-</body>
-</html>`);
-            printWindow.document.close();
+            const guides = {
+                tr: {
+                    title: 'Calendar — Ana Ekrana Ekleme & Kurulum Kılavuzu',
+                    sub: 'Telefon, Tablet ve Bilgisayarda Uygulama Gibi Kullanım',
+                    printBtn: 'PDF Olarak Kaydet / Yazdır',
+                    appleTitle: '1. Apple (iPad, iPhone & Mac)',
+                    appleSteps: 'Safari tarayıcısında uygulamayı açın → Alt veya üst çubuktaki Paylaş (kare içinde yukarı ok) simgesine dokunun → "Ana Ekrana Ekle" seçeneğini seçin → Sağ üstten "Ekle"ye dokunun.',
+                    androidTitle: '2. Android (Telefon & Tablet)',
+                    androidSteps: 'Chrome tarayıcısında uygulamayı açın → Sağ üst köşedeki üç nokta (⋮) menüsüne dokunun → "Uygulamayı yükle" veya "Ana ekrana ekle" seçeneğine dokunun.',
+                    winTitle: '3. Windows Bilgisayar (Chrome & Edge)',
+                    winSteps: 'Chrome veya Edge tarayıcısında uygulamayı açın → Adres çubuğunun sağ tarafındaki "Yükle" simgesine tıklayın → Açılan pencerede "Yükle"yi onaylayın.'
+                },
+                en: {
+                    title: 'Calendar — Add to Home Screen & Setup Guide',
+                    sub: 'Install as a Standalone App on Phone, Tablet & PC',
+                    printBtn: 'Save as PDF / Print',
+                    appleTitle: '1. Apple (iPad, iPhone & Mac)',
+                    appleSteps: 'Open in Safari → Tap the Share icon (square with upward arrow) → Select "Add to Home Screen" → Tap "Add".',
+                    androidTitle: '2. Android (Phone & Tablet)',
+                    androidSteps: 'Open in Chrome → Tap the three-dot menu (⋮) in the top-right corner → Tap "Install app" or "Add to Home screen".',
+                    winTitle: '3. Windows PC (Chrome & Edge)',
+                    winSteps: 'Open in Chrome or Edge → Click the Install icon on the right side of the address bar → Confirm "Install".'
+                },
+                de: {
+                    title: 'Calendar — Zum Home-Bildschirm hinzufügen',
+                    sub: 'Installation als eigenständige App auf Smartphone, Tablet & PC',
+                    printBtn: 'Als PDF speichern / Drucken',
+                    appleTitle: '1. Apple (iPad, iPhone & Mac)',
+                    appleSteps: 'In Safari öffnen → Auf das Teilen-Symbol (Quadrat mit Pfeil nach oben) tippen → "Zum Home-Bildschirm" wählen → "Hinzufügen" tippen.',
+                    androidTitle: '2. Android (Smartphone & Tablet)',
+                    androidSteps: 'In Chrome öffnen → Oben rechts auf das Drei-Punkte-Menü (⋮) tippen → "App installieren" oder "Zum Startbildschirm zufügen" wählen.',
+                    winTitle: '3. Windows PC (Chrome & Edge)',
+                    winSteps: 'In Chrome oder Edge öffnen → Rechts in der Adressleiste auf das Installieren-Symbol klicken → Mit "Installieren" bestätigen.'
+                }
+            };
+            const g = guides[currentLang] || guides.tr;
+            const win = window.open('', '_blank');
+            if (!win) return;
+            win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${g.title}</title>
+                <style>
+                    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #F5EBE0; color: #3D2B20; padding: 32px; max-width: 720px; margin: 0 auto; }
+                    .box { background: #FAF6F2; border: 1px solid #D5BDAF; border-radius: 20px; padding: 28px; }
+                    h1 { margin: 0 0 6px 0; font-size: 22px; }
+                    .sub { color: #7F5539; font-size: 13px; margin-bottom: 20px; }
+                    .card { background: #FFF; border: 1px solid #E3D5CA; border-radius: 14px; padding: 14px 18px; margin-bottom: 12px; }
+                    .card h3 { margin: 0 0 6px 0; font-size: 15px; color: #7F5539; }
+                    .card p { margin: 0; font-size: 13px; line-height: 1.5; }
+                    button { background: #7F5539; color: #FFF; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-bottom: 16px; }
+                    @media print { button { display: none; } body { background: #FFF; padding: 0; } }
+                </style></head><body>
+                <button onclick="window.print()">${g.printBtn}</button>
+                <div class="box">
+                    <h1>${g.title}</h1>
+                    <div class="sub">${g.sub}</div>
+                    <div class="card"><h3>${g.appleTitle}</h3><p>${g.appleSteps}</p></div>
+                    <div class="card"><h3>${g.androidTitle}</h3><p>${g.androidSteps}</p></div>
+                    <div class="card"><h3>${g.winTitle}</h3><p>${g.winSteps}</p></div>
+                </div></body></html>`);
+            win.document.close();
         }
 
-        document.getElementById('downloadGuidePdfBtn').addEventListener('click', openInstallationGuidePDF);
-
-        // Başlangıç Yüklemesi
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('warm_planner_theme');
-            const themeMeta = document.getElementById('themeColorMeta');
+        // Olay Dinleyicileri
+        document.addEventListener('DOMContentLoaded', () => {
+            // Kayıtlı tema tercihi
+            const savedTheme = localStorage.getItem('skin_planner_theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
-                if (themeMeta) themeMeta.setAttribute('content', '#1C1714');
             }
-            setLanguage(currentLang);
-            // iOS açılış dokunma tepkisini anında uyandır ve Service Worker'ı arka planda başlat
-            requestAnimationFrame(() => {
-                window.scrollTo(0, 0);
-                setTimeout(registerPWAServiceWorker, 300);
+
+            // Dil butonları
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
             });
+
+            // Başlıktaki tarihe basınca 1 yıllık görünüme geçiş
+            document.getElementById('headerDateTrigger').addEventListener('click', () => {
+                switchViewMode(viewMode === 'month' ? 'year' : 'month');
+            });
+
+            // Bugün butonu
+            document.getElementById('todayBtn').addEventListener('click', () => {
+                currentDate = new Date();
+                switchViewMode('month');
+            });
+
+            // Önceki / Sonraki Ay veya Yıl
+            document.getElementById('prevPeriodBtn').addEventListener('click', () => {
+                if (viewMode === 'month') {
+                    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+                } else {
+                    currentDate = new Date(currentDate.getFullYear() - 1, currentDate.getMonth(), 1);
+                }
+                renderActiveView();
+            });
+
+            document.getElementById('nextPeriodBtn').addEventListener('click', () => {
+                if (viewMode === 'month') {
+                    currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+                } else {
+                    currentDate = new Date(currentDate.getFullYear() + 1, currentDate.getMonth(), 1);
+                }
+                renderActiveView();
+            });
+
+            // Yıllık görünüm kontrolleri
+            document.getElementById('backToCurrentMonthBtn').addEventListener('click', () => {
+                currentDate = new Date();
+                switchViewMode('month');
+            });
+            document.getElementById('jumpCurrentYearBtn').addEventListener('click', () => {
+                selectYearInOverview(new Date().getFullYear());
+            });
+            document.getElementById('yearStripPrevBtn').addEventListener('click', () => {
+                selectYearInOverview(currentDate.getFullYear() - 1);
+            });
+            document.getElementById('yearStripNextBtn').addEventListener('click', () => {
+                selectYearInOverview(currentDate.getFullYear() + 1);
+            });
+            document.getElementById('yearGridToggleBtn').addEventListener('click', () => toggleDecadeGrid());
+            document.getElementById('openDecadeGridBtn').addEventListener('click', () => toggleDecadeGrid());
+            document.getElementById('closeDecadeGridBtn').addEventListener('click', () => toggleDecadeGrid(false));
+
+            // Kurulum PDF butonu
+            document.getElementById('downloadGuidePdfBtn').addEventListener('click', openInstallationGuidePDF);
+
+            // Tema değiştirici
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('skin_planner_theme', isDark ? 'dark' : 'light');
+                updatePWAManifest();
+            });
+
+            // Modal kontrolleri
+            document.getElementById('closeModalBtn').addEventListener('click', closeDayModal);
+            document.getElementById('prevDayModalBtn').addEventListener('click', () => navigateModalDay(-1));
+            document.getElementById('nextDayModalBtn').addEventListener('click', () => navigateModalDay(1));
+            document.getElementById('dayModal').addEventListener('click', (e) => {
+                if (e.target.id === 'dayModal') closeDayModal();
+            });
+
+            // Not genişletme & yazma
+            document.getElementById('toggleNoteExpandBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                setNoteExpanded(!isNoteExpanded);
+            });
+            document.getElementById('collapseNoteHeaderBtn').addEventListener('click', () => setNoteExpanded(false));
+            document.getElementById('noteCard').addEventListener('click', (e) => {
+                if (!isNoteExpanded && e.target.id !== 'toggleNoteExpandBtn') {
+                    setNoteExpanded(true);
+                    document.getElementById('dailyNoteTextarea').focus();
+                }
+            });
+            document.getElementById('dailyNoteTextarea').addEventListener('focus', () => {
+                if (!isNoteExpanded) setNoteExpanded(true);
+            });
+            document.getElementById('dailyNoteTextarea').addEventListener('input', (e) => {
+                if (!selectedDateKey) return;
+                const rec = getDayRecord(selectedDateKey);
+                rec.note = e.target.value;
+                saveData();
+                updateNoteCharCount();
+            });
+
+            // İlk dil ve takvim çizimi
+            applyLanguage(currentLang);
+
+            // İkon ve Service Worker'ı açılışta donma yapmaması için gecikmeli yükle
+            setTimeout(() => {
+                const icons = buildLightweightAppIcons();
+                if (icons) {
+                    ['appleTouchIcon', 'appleTouchIcon152', 'appleTouchIcon167', 'appFavicon'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.href = icons.icon180;
+                    });
+                }
+                registerOfflineServiceWorker();
+            }, 500);
         });
     </script>
 </body>
