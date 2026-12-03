@@ -2034,9 +2034,42 @@
         });
 
         function downloadAppDirectly() {
+            // Tailwind ve tarayıcının sonradan eklediği tüm dinamik <style> bloklarını temizle (yalnızca ilk özel <style> kalsın)
             const cloneDoc = document.documentElement.cloneNode(true);
-            const modalInClone = cloneDoc.querySelector('#installAppModal');
-            if (modalInClone) modalInClone.remove();
+            const allStyles = cloneDoc.querySelectorAll('style');
+            allStyles.forEach((styleEl, idx) => {
+                if (idx > 0) styleEl.remove();
+            });
+
+            // Dinamik üretilmiş takvim ızgaralarını temizle (açılışta JS tarafından sıfırdan çizilecek)
+            const calGrid = cloneDoc.querySelector('#calendarGrid');
+            if (calGrid) calGrid.innerHTML = '';
+            const yearGrid = cloneDoc.querySelector('#yearMonthsGrid');
+            if (yearGrid) yearGrid.innerHTML = '';
+            const yearStrip = cloneDoc.querySelector('#yearSelectorStrip');
+            if (yearStrip) yearStrip.innerHTML = '';
+            const decadeGrid = cloneDoc.querySelector('#decadeYearsGrid');
+            if (decadeGrid) decadeGrid.innerHTML = '';
+            const hourlyList = cloneDoc.querySelector('#hourlyList');
+            if (hourlyList) hourlyList.innerHTML = '';
+
+            // Açık kalmış modalları kapat
+            const installModal = cloneDoc.querySelector('#installAppModal');
+            if (installModal) {
+                installModal.classList.add('hidden');
+                installModal.classList.remove('flex');
+            }
+            const dayModal = cloneDoc.querySelector('#dayModal');
+            if (dayModal) {
+                dayModal.classList.add('hidden');
+                dayModal.classList.remove('flex');
+            }
+
+            // Gecikmeli üretilmiş büyük base64 ikonları temizle (açılışta hafif şekilde yeniden üretilecek)
+            ['appleTouchIcon', 'appleTouchIcon152', 'appleTouchIcon167', 'appleStartupImage', 'appFavicon'].forEach(id => {
+                const linkEl = cloneDoc.querySelector(`#${id}`);
+                if (linkEl) linkEl.setAttribute('href', '');
+            });
 
             const htmlSource = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
             const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
